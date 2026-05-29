@@ -1,0 +1,4384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="XDOWNDER - A powerful, fast, and multi-threaded media downloader. Extract and download files from TeraBox, YouTube, Instagram, Facebook, Pinterest, and general websites instantly using our high-speed API network.">
+  <meta name="keywords"
+    content="downloader, terabox downloader, youtube video downloader, instagram downloader, facebook video downloader, pinterest downloader, media downloader api">
+  <meta name="author" content="XDOWNDER Team">
+  <meta property="og:title" content="XDOWNDER — A Power Downloader & API Portal">
+  <meta property="og:description"
+    content="Download high-resolution videos, archives, and images from multiple platforms at unthrottled speeds. Developer API integrations available.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XDOWNDER — A Power Downloader">
+
+  <title>XDOWNDER — A POWERFUL DOWNLOADER</title>
+
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------
+       1. CSS DESIGN SYSTEM & CUSTOM PROPERTIES
+       ------------------------------------------------------------- */
+    :root {
+      --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+      /* Colors - Light Theme (Warm Neutral) */
+      --bg-primary: #EFE9E3;
+      /* Cream */
+      --bg-secondary: #FFFFFF;
+      /* White */
+      --bg-glass: rgba(239, 233, 227, 0.75);
+      --bg-card: #FFFFFF;
+      --border-color: #D9CFC7;
+      /* Sand */
+      --accent-camel: #C9B59C;
+      /* Camel */
+      --accent-rose: #F7A5A5;
+      /* Soft Rose */
+      --accent-rose-rgb: 247, 165, 165;
+      --accent-camel-rgb: 201, 181, 156;
+      --text-primary: #2A2725;
+      --text-secondary: #5E5854;
+      --text-tertiary: #8A817A;
+
+      /* Shadows & Transitions */
+      --shadow-sm: 0 4px 6px -1px rgba(42, 39, 37, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(42, 39, 37, 0.08), 0 4px 6px -2px rgba(42, 39, 37, 0.03);
+      --shadow-lg: 0 20px 25px -5px rgba(42, 39, 37, 0.1), 0 10px 10px -5px rgba(42, 39, 37, 0.04);
+      --shadow-glow: 0 0 25px rgba(247, 165, 165, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition-normal: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-slow: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    [data-theme="dark"] {
+      /* Colors - Dark Theme (Techy Warm Dark) */
+      --bg-primary: #121110;
+      --bg-secondary: #1A1817;
+      --bg-glass: rgba(18, 17, 16, 0.8);
+      --bg-card: #1C1A19;
+      --border-color: #2D2926;
+      --accent-camel: #D4C3AE;
+      --accent-rose: #FFAEAE;
+      --accent-rose-rgb: 255, 174, 174;
+      --accent-camel-rgb: 212, 195, 174;
+      --text-primary: #ECE5DE;
+      --text-secondary: #AFA69E;
+      --text-tertiary: #7D746D;
+
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+      --shadow-glow: 0 0 25px rgba(255, 174, 174, 0.15);
+    }
+
+    /* -------------------------------------------------------------
+       2. BASE STYLE & RESET
+       ------------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-normal), opacity var(--transition-normal);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Focus Ring Accessibility */
+    *:focus-visible {
+      outline: 2px solid var(--accent-rose);
+      outline-offset: 4px;
+    }
+
+    /* Scrollbar Style */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 5px;
+      border: 2px solid var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-camel);
+    }
+
+    /* -------------------------------------------------------------
+       3. LAYOUT UTILITIES
+       ------------------------------------------------------------- */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-padding {
+      padding: 7rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 4.5rem 0;
+      }
+    }
+
+    /* Interactive Particle Canvas background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: all;
+      /* Allows mouse interactions */
+      opacity: 0.65;
+    }
+
+    .glow-text {
+      background: linear-gradient(135deg, var(--accent-camel) 0%, var(--accent-rose) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(247, 165, 165, 0.12);
+      border: 1px solid rgba(247, 165, 165, 0.25);
+      color: var(--accent-rose);
+      margin-bottom: 1.25rem;
+    }
+
+    /* -------------------------------------------------------------
+       4. FIXED NAVIGATION BAR & MOBILE MENU
+       ------------------------------------------------------------- */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: url(#logoGradient);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      padding: 0.25rem 0;
+      color: var(--text-secondary);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-camel), var(--accent-rose));
+      transition: width var(--transition-normal);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    /* Toggle theme button styling */
+    .theme-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent-rose);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .theme-toggle-icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: var(--text-primary);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.5s ease;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      cursor: pointer;
+      background: transparent;
+      z-index: 1010;
+    }
+
+    .hamburger span {
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    @media (max-width: 992px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background-color: var(--bg-card);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 3rem 2.5rem;
+        gap: 2rem;
+        border-left: 1px solid var(--border-color);
+        box-shadow: var(--shadow-lg);
+        transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        z-index: 1005;
+      }
+
+      .nav-menu.open {
+        right: 0;
+      }
+
+      .nav-actions {
+        margin-right: 1rem;
+      }
+
+      /* Hamburguer Active Animation */
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+    }
+
+    /* Overlays for hamburger menu */
+    .nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      transition: opacity var(--transition-normal);
+    }
+
+    .nav-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* -------------------------------------------------------------
+       5. SINGLE PAGE VIEW ROUTER
+       ------------------------------------------------------------- */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+      flex: 1;
+    }
+
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -------------------------------------------------------------
+       6. HOME / DOWNLOADER DASHBOARD
+       ------------------------------------------------------------- */
+    .hero-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 8.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .hero-title {
+      font-size: 3.75rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      max-width: 850px;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 3rem;
+      font-weight: 400;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+      }
+    }
+
+    /* Downloader Card Interface */
+    .downloader-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      width: 100%;
+      max-width: 780px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 10;
+      transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+    }
+
+    .downloader-card:hover {
+      border-color: rgba(247, 165, 165, 0.4);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.5rem 0.35rem 1.25rem;
+      margin-bottom: 1.25rem;
+      transition: all var(--transition-normal);
+    }
+
+    .input-wrapper:focus-within {
+      border-color: var(--accent-rose);
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .input-icon-left {
+      display: flex;
+      align-items: center;
+      margin-right: 0.75rem;
+      color: var(--text-tertiary);
+    }
+
+    .input-icon-left svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+    }
+
+    .url-input {
+      width: 100%;
+      padding: 0.75rem 0;
+      font-family: var(--font-primary);
+      font-weight: 500;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .url-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .btn-action-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input-btn {
+      padding: 0.6rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--transition-normal);
+    }
+
+    .input-btn:hover {
+      background: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .platform-detector-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-camel);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(201, 181, 156, 0.12);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .platform-detector-badge.detected {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Download controls and options */
+    .download-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .format-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .selector-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .custom-select {
+      position: relative;
+    }
+
+    .custom-select select {
+      appearance: none;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 2.25rem 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .custom-select select:hover {
+      border-color: var(--accent-camel);
+    }
+
+    .custom-select::after {
+      content: '';
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--accent-camel) 0%, var(--accent-rose) 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.85rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition-normal);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(247, 165, 165, 0.4);
+    }
+
+    .download-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Simulation Downloader Pipeline */
+    .download-pipeline {
+      display: none;
+      margin-top: 1.5rem;
+      text-align: left;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 1.5rem;
+    }
+
+    .pipeline-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .speedometer {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-rose);
+      background: rgba(247, 165, 165, 0.1);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-primary);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-camel), var(--accent-rose));
+      border-radius: 100px;
+      transition: width 0.1s linear;
+    }
+
+    .pipeline-steps {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      max-height: 120px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      color: var(--text-secondary);
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pipeline-step.success {
+      color: var(--accent-camel);
+    }
+
+    .pipeline-step.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .pipeline-step.active::before {
+      content: '⚡';
+      animation: flash 1s infinite alternate;
+    }
+
+    @keyframes flash {
+      from {
+        opacity: 0.4;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .completed-btn {
+      display: none;
+      width: 100%;
+      margin-top: 1.25rem;
+      text-align: center;
+      background: rgba(201, 181, 156, 0.15);
+      border: 1px solid var(--accent-camel);
+      color: var(--text-primary);
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      animation: pulseGlow 2s infinite;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(201, 181, 156, 0.3);
+      }
+
+      70% {
+        box-shadow: 0 0 0 8px rgba(201, 181, 156, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(201, 181, 156, 0);
+      }
+    }
+
+    /* Dynamic Metrics section */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+      margin-top: 6rem;
+      z-index: 10;
+    }
+
+    @media (max-width: 992px) {
+      .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        margin-top: 4.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-number {
+      font-size: 1.85rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+    }
+
+    /* Testimonial slider / carousel */
+    .testimonial-section {
+      border-top: 1px solid var(--border-color);
+      margin-top: 6rem;
+      padding-top: 5rem;
+      width: 100%;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .carousel-container {
+      position: relative;
+      max-width: 850px;
+      margin: 0 auto;
+      overflow: hidden;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform var(--transition-slow);
+      width: 100%;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      padding: 0 1rem;
+      box-sizing: border-box;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .testimonial-quote {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .testimonial-quote::before {
+      content: '“';
+      font-size: 4rem;
+      position: absolute;
+      left: -1rem;
+      top: -2.25rem;
+      opacity: 0.08;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent-camel);
+      border: 2px solid var(--accent-rose);
+      object-fit: cover;
+    }
+
+    .author-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .author-info p {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      background: var(--bg-card);
+    }
+
+    .carousel-btn:hover {
+      border-color: var(--accent-rose);
+      transform: scale(1.05);
+      background: var(--bg-primary);
+    }
+
+    .carousel-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--text-primary);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-color);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .carousel-dot.active {
+      background: var(--accent-rose);
+      width: 20px;
+      border-radius: 4px;
+    }
+
+    /* -------------------------------------------------------------
+       7. INTEGRATIONS / SUPPORTED PLATFORMS PAGE
+       ------------------------------------------------------------- */
+    .section-header {
+      max-width: 700px;
+      margin: 0 auto 4rem auto;
+      text-align: center;
+    }
+
+    .section-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .integrations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .integrations-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .integrations-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .integration-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .integration-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-camel), var(--accent-rose));
+      opacity: 0;
+      transition: opacity var(--transition-normal);
+    }
+
+    .integration-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(247, 165, 165, 0.3);
+    }
+
+    .integration-card:hover::before {
+      opacity: 1;
+    }
+
+    .integration-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      background: var(--bg-primary);
+    }
+
+    .integration-icon-wrap svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--text-primary);
+      stroke-width: 1.5;
+    }
+
+    .integration-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .integration-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .integration-specs {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--text-tertiary);
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .spec-val {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* -------------------------------------------------------------
+       8. DEVELOPER API & PRICING PAGE
+       ------------------------------------------------------------- */
+    .developer-section {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+
+    @media (max-width: 992px) {
+      .developer-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .api-docs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .api-card-header {
+      background: var(--bg-primary);
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red {
+      background: #FF5F56;
+    }
+
+    .dot-yellow {
+      background: #FFBD2E;
+    }
+
+    .dot-green {
+      background: #27C93F;
+    }
+
+    .api-lang-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .api-tab-btn {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .api-tab-btn.active {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .api-code-body {
+      padding: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: #181716;
+      color: #D4C3AE;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .code-line {
+      display: block;
+    }
+
+    .code-comment {
+      color: #7D746D;
+    }
+
+    .code-keyword {
+      color: #F7A5A5;
+    }
+
+    .code-string {
+      color: #C9B59C;
+    }
+
+    .code-function {
+      color: #EFE9E3;
+    }
+
+    .pricing-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .pricing-toggle-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .toggle-switch-wrapper {
+      position: relative;
+      width: 60px;
+      height: 32px;
+    }
+
+    .toggle-switch-input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-switch-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--border-color);
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .toggle-switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: var(--bg-secondary);
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-switch-input:checked+.toggle-switch-slider {
+      background-color: var(--accent-rose);
+    }
+
+    .toggle-switch-input:checked+.toggle-switch-slider:before {
+      transform: translateX(28px);
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .pricing-cards {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+    }
+
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all var(--transition-normal);
+    }
+
+    .pricing-card.premium {
+      border-color: var(--accent-rose);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .pricing-card.premium::after {
+      content: 'Popular';
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--accent-rose);
+      color: #121110;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-card p {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      margin-bottom: 1.75rem;
+    }
+
+    .price-value-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .price-currency {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .price-num {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-family: var(--font-mono);
+      transition: opacity 0.2s ease;
+    }
+
+    .price-period {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+      flex: 1;
+    }
+
+    .pricing-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .pricing-feature svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent-rose);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .pricing-feature.disabled {
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+    }
+
+    .pricing-feature.disabled svg {
+      stroke: var(--text-tertiary);
+    }
+
+    .pricing-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+      background: var(--bg-primary);
+    }
+
+    .pricing-card.premium .pricing-btn {
+      background: linear-gradient(135deg, var(--accent-camel) 0%, var(--accent-rose) 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .pricing-btn:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .pricing-card.premium .pricing-btn:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* -------------------------------------------------------------
+       9. HELP CENTER & FAQ & CONTACT PAGE
+       ------------------------------------------------------------- */
+    .faq-contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+
+    @media (max-width: 992px) {
+      .faq-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    /* Search input style */
+    .faq-search-wrapper {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .faq-search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem 0.85rem 2.75rem;
+      font-weight: 500;
+      transition: all var(--transition-normal);
+    }
+
+    .faq-search-input:focus {
+      border-color: var(--accent-rose);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .faq-search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .faq-search-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* FAQ accordion styling */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition-normal);
+    }
+
+    .faq-item:hover {
+      border-color: var(--accent-camel);
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform var(--transition-normal);
+    }
+
+    .faq-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--text-primary);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .faq-answer-content {
+      padding: 0 1.5rem 1.5rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form styling */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-card h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .form-input-wrapper {
+      position: relative;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-weight: 500;
+      transition: all var(--transition-normal);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-rose);
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .validation-msg {
+      font-size: 0.75rem;
+      color: var(--accent-rose);
+      margin-top: 0.25rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-input.invalid {
+      border-color: var(--accent-rose);
+    }
+
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--accent-camel) 0%, var(--accent-rose) 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition-normal);
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(247, 165, 165, 0.4);
+    }
+
+    .submit-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* -------------------------------------------------------------
+       10. MINIMAL FOOTER & TOAST & EXTRA INTERACTIVE ITEMS
+       ------------------------------------------------------------- */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: 1.75rem 0;
+      margin-top: auto;
+      transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .footer-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 576px) {
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .footer-copyright {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .social-link {
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-link:hover {
+      color: var(--accent-rose);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Back to top button styling */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all var(--transition-normal);
+      z-index: 990;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      border-color: var(--accent-rose);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-primary);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Toast styling */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-rose);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .toast.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      color: var(--accent-rose);
+    }
+
+    /* -------------------------------------------------------------
+       15. DYNAMIC MEDIA RESULTS & CATEGORY DOWNLOADS
+       ------------------------------------------------------------- */
+    .media-results-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      width: 100%;
+      max-width: 780px;
+      margin-top: 2rem;
+      box-shadow: var(--shadow-lg);
+      text-align: left;
+      z-index: 10;
+      position: relative;
+      animation: fadeInUp 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+      transition: border-color var(--transition-normal);
+    }
+
+    .media-results-card:hover {
+      border-color: rgba(247, 165, 165, 0.4);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .media-header {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 576px) {
+      .media-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    .media-thumbnail-wrapper {
+      position: relative;
+      flex-shrink: 0;
+      width: 180px;
+      height: 101px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .media-thumbnail {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .media-thumbnail-wrapper:hover .media-thumbnail {
+      transform: scale(1.05);
+    }
+
+    .media-duration {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      background: rgba(0, 0, 0, 0.75);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      backdrop-filter: blur(2px);
+    }
+
+    .media-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 101px;
+    }
+
+    .media-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: var(--text-primary);
+    }
+
+    .media-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .media-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .media-meta-badge.platform {
+      background: rgba(247, 165, 165, 0.1);
+      border-color: rgba(247, 165, 165, 0.25);
+      color: var(--accent-rose);
+    }
+
+    .media-category-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .media-category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--transition-normal);
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .category-tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-primary);
+    }
+
+    .category-tab-btn.active {
+      color: var(--text-primary);
+    }
+
+    .category-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.6rem;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-camel), var(--accent-rose));
+      border-radius: 3px;
+    }
+
+    .formats-container {
+      margin-top: 1.5rem;
+    }
+
+    .formats-tab-content {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .formats-tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .format-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all var(--transition-normal);
+    }
+
+    .format-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-camel);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .format-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .format-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .format-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .format-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .format-detail-item {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .format-detail-val {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .format-dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+    }
+
+    .format-dl-btn:hover {
+      background: linear-gradient(135deg, var(--accent-camel) 0%, var(--accent-rose) 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .format-dl-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .no-formats-msg {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    /* Contact channels grid styling */
+    .contact-channels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 576px) {
+      .contact-channels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .channel-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all var(--transition-normal);
+    }
+
+    .channel-card:hover {
+      border-color: var(--accent-rose);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .channel-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-camel);
+      transition: all var(--transition-normal);
+      flex-shrink: 0;
+    }
+
+    .channel-card:hover .channel-icon {
+      color: var(--accent-rose);
+      border-color: var(--accent-rose);
+    }
+
+    .channel-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .channel-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .channel-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .channel-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SVG Gradient Definitions -->
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--accent-camel)" />
+      <stop offset="100%" stop-color="var(--accent-rose)" />
+    </linearGradient>
+  </svg>
+
+  <!-- Interactive Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- FIXED NAVIGATION HEADER -->
+  <header class="header" role="banner">
+    <div class="container nav-container">
+      <a href="#home" class="logo" aria-label="XDOWNDER Home">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 7v10M8 13l4 4 4-4" />
+        </svg>
+        <span>XDOWNDER</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" role="navigation" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Downloader</a>
+        <a href="#integrations" class="nav-link">Platforms</a>
+        <a href="#api-pricing" class="nav-link">API &amp; Pricing</a>
+        <a href="#support" class="nav-link">FAQ &amp; Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark / light theme">
+          <svg class="theme-toggle-icon" viewBox="0 0 24 24">
+            <!-- Sun lines (visible in light mode, hidden/transformed in dark) -->
+            <path id="theme-icon-path"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+        </button>
+
+        <button class="hamburger" id="hamburger-menu" aria-expanded="false" aria-controls="nav-menu"
+          aria-label="Open mobile menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hamburger Menu Overlay -->
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- MAIN SPA VIEWS -->
+  <main id="main-content" style="flex: 1;">
+
+    <!-- ================= PAGE 1: HOME & DOWNLOADER DASHBOARD ================= -->
+    <section id="page-home" class="page-view active" aria-labelledby="home-title">
+      <div class="container hero-container">
+        <span class="badge">Next Generation Speed</span>
+        <h1 class="hero-title" id="home-title">A <span class="glow-text">Powerful</span> Media Downloader Engine</h1>
+        <p class="hero-subtitle">
+          Unthrottled multi-threaded media extraction. Instant downloads for TeraBox, YouTube, Instagram, and more,
+          powered by our low-latency nodes.
+        </p>
+
+        <!-- Downloader Tool UI -->
+        <div class="downloader-card">
+          <div class="input-wrapper">
+            <div class="input-icon-left" id="detector-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                </path>
+              </svg>
+            </div>
+            <input type="text" class="url-input" id="downloader-url"
+              placeholder="Paste link (YouTube, TeraBox, Instagram, Facebook...)" aria-label="URL to download">
+            <div class="btn-action-wrapper">
+              <button class="input-btn" id="btn-paste" title="Paste from clipboard" aria-label="Paste from clipboard">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                </svg>
+              </button>
+              <button class="input-btn" id="btn-clear" title="Clear text" aria-label="Clear text"
+                style="display: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="text-align: left; min-height: 24px; padding-left: 0.5rem;">
+            <span class="platform-detector-badge" id="detected-platform-badge">
+              <span id="detector-text">Detecting platform...</span>
+            </span>
+          </div>
+
+          <div class="download-options">
+            <div class="format-selector">
+              <span class="selector-label">Quality:</span>
+              <div class="custom-select">
+                <select id="download-quality" aria-label="Select download quality">
+                  <option value="auto">Best Available (Auto)</option>
+                  <option value="1080">1080p Full HD</option>
+                  <option value="720">720p HD</option>
+                  <option value="480">480p SD</option>
+                  <option value="audio">MP3 Audio (Highest Quality)</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="download-btn" id="btn-trigger-download">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              <span>Initialize Download</span>
+            </button>
+          </div>
+
+          <!-- Active Simulated Progress Pipeline -->
+          <div class="download-pipeline" id="downloader-pipeline">
+            <div class="pipeline-status">
+              <span id="pipeline-status-text">Fetching resource details...</span>
+              <span class="speedometer" id="pipeline-speed">0.0 MB/s</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-fill" id="pipeline-progress"></div>
+            </div>
+            <div class="pipeline-steps" id="pipeline-log-steps">
+              <!-- Logs populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Mock download link card -->
+          <button class="completed-btn" id="btn-mock-file">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Download Ready: xdownder_media.mp4 (48.2 MB)</span>
+          </button>
+        </div>
+
+        <!-- Media Results Card -->
+        <div class="media-results-card" id="media-results-card"></div>
+
+        <!-- Live Network Metrics -->
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-number glow-text" id="metric-downloads">14,204,500</div>
+            <div class="metric-label">Downloads Processed</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-number glow-text">87.4 Mb/s</div>
+            <div class="metric-label">Average Speed</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-number glow-text">99.98%</div>
+            <div class="metric-label">Node Success Rate</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-number glow-text" id="metric-nodes">43</div>
+            <div class="metric-label">Active Nodes</div>
+          </div>
+        </div>
+
+        <!-- Carousel Reviews Slider -->
+        <div class="testimonial-section">
+          <div class="section-title-wrap">
+            <span class="badge">TESTIMONIALS</span>
+            <h2 style="font-size: 2.25rem;">Loved by Developers &amp; Creators</h2>
+          </div>
+
+          <div class="carousel-container">
+            <div class="carousel-track" id="carousel-track">
+              <!-- Slide 1 -->
+              <div class="carousel-slide">
+                <div class="testimonial-card">
+                  <p class="testimonial-quote">
+                    "XDOWNDER is the only tool that reliably bypasses TeraBox file limitations at unthrottled speeds.
+                    Integrated their API into our content ingestion stream in under 10 minutes. Extremely robust!"
+                  </p>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">MS</div>
+                    <div class="author-info">
+                      <h4>Marcus Vance</h4>
+                      <p>Lead Engineer, StreamFlow Inc.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 2 -->
+              <div class="carousel-slide">
+                <div class="testimonial-card">
+                  <p class="testimonial-quote">
+                    "The speed on YouTube 4k extractions is unreal. Beautiful, responsive dark UI interface and doesn't
+                    inject any ads like other converters. Simply paste, configure format, and download."
+                  </p>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">AL</div>
+                    <div class="author-info">
+                      <h4>Aria Lorenz</h4>
+                      <p>Motion Graphics &amp; Video Producer</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 3 -->
+              <div class="carousel-slide">
+                <div class="testimonial-card">
+                  <p class="testimonial-quote">
+                    "We build bots that automatically archive Instagram and Pinterest boards. The developer API
+                    endpoints on XDOWNDER have saved us thousands of dollars in proxies and captcha solvers."
+                  </p>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">KT</div>
+                    <div class="author-info">
+                      <h4>Kenji Takahashi</h4>
+                      <p>Co-Founder, Archivo Studio</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-controls">
+              <button class="carousel-btn" id="carousel-prev" aria-label="Previous review">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <div class="carousel-dots" id="carousel-dots">
+                <!-- Dots generated dynamically -->
+              </div>
+              <button class="carousel-btn" id="carousel-next" aria-label="Next review">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: INTEGRATIONS / PLATFORMS ================= -->
+    <section id="page-integrations" class="page-view" aria-labelledby="integrations-title">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="badge">Fully Compatible</span>
+          <h1 id="integrations-title">Supported Sources</h1>
+          <p>We host optimized bypass-bridges for the largest file sharing and social media platforms online.</p>
+        </div>
+
+        <div class="integrations-grid">
+          <!-- Platform Card: TeraBox -->
+          <div class="integration-card">
+            <div class="integration-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>TeraBox Cloud Bypass</h3>
+            <p>Direct high-speed extraction bypassing standard browser downloader blocks, premium limits, or client-app
+              installation requirements.</p>
+            <div class="integration-specs">
+              <div class="spec-item">
+                <span>Speed Cap:</span>
+                <span class="spec-val">Unthrottled</span>
+              </div>
+              <div class="spec-item">
+                <span>Max File Size:</span>
+                <span class="spec-val">100 GB</span>
+              </div>
+              <div class="spec-item">
+                <span>API Endpoint:</span>
+                <span class="spec-val">/v1/extract/terabox</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Card: YouTube -->
+          <div class="integration-card">
+            <div class="integration-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 11.54a29 29 0 0 0 .46 5.12 2.78 2.78 0 0 0 1.95 1.96C5.12 19 12 19 12 19s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 11.54a29 29 0 0 0-.46-5.12z">
+                </path>
+                <polygon points="9.75 15.02 15.5 11.54 9.75 8.06 9.75 15.02"></polygon>
+              </svg>
+            </div>
+            <h3>YouTube 4K Engine</h3>
+            <p>Extract direct video URLs in all resolutions (1080p, 4K, 8K) and convert full playlists or download
+              pristine audio stream tracks.</p>
+            <div class="integration-specs">
+              <div class="spec-item">
+                <span>Formats:</span>
+                <span class="spec-val">MP4, WebM, MP3</span>
+              </div>
+              <div class="spec-item">
+                <span>Max Quality:</span>
+                <span class="spec-val">8K (4320p)</span>
+              </div>
+              <div class="spec-item">
+                <span>API Endpoint:</span>
+                <span class="spec-val">/v1/extract/youtube</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Card: Instagram -->
+          <div class="integration-card">
+            <div class="integration-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <h3>Instagram Reels &amp; Posts</h3>
+            <p>Download full high-resolution Instagram Reels, video posts, multi-photo carousels, and stories securely
+              without logging in.</p>
+            <div class="integration-specs">
+              <div class="spec-item">
+                <span>Capabilities:</span>
+                <span class="spec-val">Reels, Photos, Stories</span>
+              </div>
+              <div class="spec-item">
+                <span>Auth Bypass:</span>
+                <span class="spec-val">Yes (No Account Req.)</span>
+              </div>
+              <div class="spec-item">
+                <span>API Endpoint:</span>
+                <span class="spec-val">/v1/extract/instagram</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Card: Facebook -->
+          <div class="integration-card">
+            <div class="integration-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </div>
+            <h3>Facebook HD Portal</h3>
+            <p>Download public Facebook page videos, user reels, and private group uploads (with authorized sessions) in
+              clean 1080p HD.</p>
+            <div class="integration-specs">
+              <div class="spec-item">
+                <span>Source Types:</span>
+                <span class="spec-val">Public &amp; Watch Videos</span>
+              </div>
+              <div class="spec-item">
+                <span>Quality Render:</span>
+                <span class="spec-val">HD (1080p) / SD</span>
+              </div>
+              <div class="spec-item">
+                <span>API Endpoint:</span>
+                <span class="spec-val">/v1/extract/facebook</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Card: Pinterest -->
+          <div class="integration-card">
+            <div class="integration-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="6" y1="9" x2="6" y2="21"></line>
+                <line x1="18" y1="9" x2="18" y2="21"></line>
+                <path d="M6 9h12a6 6 0 0 1 6 6v0a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6v0a6 6 0 0 1 6-6z"></path>
+                <circle cx="12" cy="5" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Pinterest HD Pins</h3>
+            <p>Extract short cinematic visual pins, board videos, and original source links at maximum compression
+              qualities.</p>
+            <div class="integration-specs">
+              <div class="spec-item">
+                <span>Pins Format:</span>
+                <span class="spec-val">MP4, JPG, PNG</span>
+              </div>
+              <div class="spec-item">
+                <span>Resolution:</span>
+                <span class="spec-val">Original Source</span>
+              </div>
+              <div class="spec-item">
+                <span>API Endpoint:</span>
+                <span class="spec-val">/v1/extract/pinterest</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Card: Generic Web -->
+          <div class="integration-card">
+            <div class="integration-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                </path>
+              </svg>
+            </div>
+            <h3>Generic Web Scraper</h3>
+            <p>Parse any target URL page automatically. Extracts raw video elements (.mp4, .webm) and adaptive streams
+              (HLS .m3u8, DASH .mpd).</p>
+            <div class="integration-specs">
+              <div class="spec-item">
+                <span>Engine Parser:</span>
+                <span class="spec-val">DOM &amp; Network Scan</span>
+              </div>
+              <div class="spec-item">
+                <span>Stream Fetch:</span>
+                <span class="spec-val">Auto-M3U8 Assembler</span>
+              </div>
+              <div class="spec-item">
+                <span>API Endpoint:</span>
+                <span class="spec-val">/v1/extract/generic</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: DEVELOPER API & PRICING ================= -->
+    <section id="page-api-pricing" class="page-view" aria-labelledby="api-title">
+      <div class="container section-padding">
+
+        <!-- Interactive API Snippets (Left Text, Right Code) -->
+        <div class="developer-section">
+          <div>
+            <span class="badge">DEVELOPER API</span>
+            <h1 id="api-title" style="font-size: 2.75rem; margin-bottom: 1rem;">Integrate our Media Nodes</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Create automated download pipelines for your applications. Our REST API delivers JSON responses containing
+              secure direct CDNs, thumbnail metadata, video formats, and titles.
+            </p>
+            <ul style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+              <li style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-rose)"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Zero configuration API keys</span>
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-rose)"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Supports chunked node streaming</span>
+              </li>
+              <li style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-rose)"
+                  stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Webhooks for large archive packaging</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="api-docs-card">
+            <div class="api-card-header">
+              <div class="window-dots">
+                <span class="window-dot dot-red"></span>
+                <span class="window-dot dot-yellow"></span>
+                <span class="window-dot dot-green"></span>
+              </div>
+              <div class="api-lang-tabs" id="api-lang-tabs">
+                <button class="api-tab-btn active" data-lang="curl">cURL</button>
+                <button class="api-tab-btn" data-lang="js">Node.js</button>
+                <button class="api-tab-btn" data-lang="python">Python</button>
+              </div>
+            </div>
+            <div class="api-code-body">
+              <!-- Code segments shown dynamically by tab clicks -->
+              <pre id="api-code-block" style="margin: 0; white-space: pre-wrap; font-family: var(--font-mono);"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRICING SECTION -->
+        <div class="section-header" style="margin-top: 2rem;">
+          <span class="badge">PLANS &amp; TIERS</span>
+          <h2>API Usage Subscriptions</h2>
+          <p>Unthrottled requests and custom nodes for high-capacity projects. Downloader web dashboard remains always
+            free.</p>
+        </div>
+
+        <div class="pricing-toggle-wrap">
+          <span class="pricing-toggle-label" style="opacity: 1;" id="lbl-monthly">Billed Monthly</span>
+          <div class="toggle-switch-wrapper">
+            <input type="checkbox" class="toggle-switch-input" id="pricing-toggle-checkbox">
+            <label for="pricing-toggle-checkbox" class="toggle-switch-slider"></label>
+          </div>
+          <span class="pricing-toggle-label" style="opacity: 0.5;" id="lbl-yearly">Billed Yearly <span
+              style="color: var(--accent-rose); font-weight: 800;">(Save 20%)</span></span>
+        </div>
+
+        <div class="pricing-cards">
+          <!-- Tier 1 -->
+          <div class="pricing-card">
+            <h3>Standard Portal</h3>
+            <p>Perfect for daily operations and manual downloads.</p>
+            <div class="price-value-wrap">
+              <span class="price-currency">$</span>
+              <span class="price-num" id="price-standard">0</span>
+              <span class="price-period" id="period-standard">/mo</span>
+            </div>
+            <ul class="pricing-features-list">
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Up to 1080p standard downloads</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>All social sites available</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Max 1.5 GB per file extraction</span>
+              </li>
+              <li class="pricing-feature disabled">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>API Developer Access Keys</span>
+              </li>
+              <li class="pricing-feature disabled">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Unthrottled node concurrency</span>
+              </li>
+            </ul>
+            <button class="pricing-btn" onclick="window.location.hash='#home'">Access Downloader</button>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="pricing-card premium">
+            <h3>Developer API</h3>
+            <p>Designed for scrapers, bot integrations, and pipelines.</p>
+            <div class="price-value-wrap">
+              <span class="price-currency">$</span>
+              <span class="price-num" id="price-developer">19</span>
+              <span class="price-period" id="period-developer">/mo</span>
+            </div>
+            <ul class="pricing-features-list">
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Up to 4K resolution extractions</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>5,000 API operations / day</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Max 25 GB per file extraction</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>High Speed API Access Key</span>
+              </li>
+              <li class="pricing-feature disabled">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Dedicated custom caching node</span>
+              </li>
+            </ul>
+            <button class="pricing-btn" id="btn-subscribe-dev">Provision Key</button>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="pricing-card">
+            <h3>Enterprise Suite</h3>
+            <p>Unrestricted access for massive high-volume clusters.</p>
+            <div class="price-value-wrap">
+              <span class="price-currency">$</span>
+              <span class="price-num" id="price-enterprise">89</span>
+              <span class="price-period" id="period-enterprise">/mo</span>
+            </div>
+            <ul class="pricing-features-list">
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Up to 8K resolution extractions</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Unlimited daily API operations</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Unlimited extraction capacities</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Dedicated caching cluster</span>
+              </li>
+              <li class="pricing-feature">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>24/7 technical engineering SLA</span>
+              </li>
+            </ul>
+            <button class="pricing-btn" id="btn-subscribe-enterprise">Establish Account</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: HELP CENTER / FAQS & CONTACT ================= -->
+    <section id="page-support" class="page-view" aria-labelledby="support-title">
+      <div class="container section-padding">
+        <div class="section-header">
+          <span class="badge">HELP CENTER</span>
+          <h1 id="support-title">Frequently Asked &amp; Support</h1>
+          <p>Get instant answers regarding extraction parameters, API credentials, or request individual support.</p>
+        </div>
+
+        <div class="faq-contact-grid">
+          <!-- Left Column: FAQ Accordion -->
+          <div>
+            <!-- Search bar -->
+            <div class="faq-search-wrapper">
+              <span class="faq-search-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="text" class="faq-search-input" id="faq-search" placeholder="Search FAQs..."
+                aria-label="Search FAQs">
+            </div>
+
+            <div class="faq-list" id="faq-list">
+              <!-- Item 1 -->
+              <div class="faq-item">
+                <button class="faq-question-btn" aria-expanded="false">
+                  <span>Is the web downloader completely free?</span>
+                  <span class="faq-icon">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="faq-answer-panel">
+                  <div class="faq-answer-content">
+                    Yes, using the XDOWNDER web dashboard is 100% free for manual downloads. You can paste URLs, extract
+                    media assets, and download files directly without requiring an account or billing profile. Limit
+                    caps apply on individual file size (up to 1.5 GB).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="faq-item">
+                <button class="faq-question-btn" aria-expanded="false">
+                  <span>Does XDOWNDER store copy files on their servers?</span>
+                  <span class="faq-icon">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="faq-answer-panel">
+                  <div class="faq-answer-content">
+                    No. XDOWNDER acts strictly as a low-latency gateway and parser bridge. When you make an extraction
+                    query, we connect directly to the source hosting servers, stream/package the data on-the-fly, and
+                    hand it over to your browser. Files are never stored or logged on our core clusters.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="faq-item">
+                <button class="faq-question-btn" aria-expanded="false">
+                  <span>How does the TeraBox cloud downloader work?</span>
+                  <span class="faq-icon">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="faq-answer-panel">
+                  <div class="faq-answer-content">
+                    TeraBox links contain cloud directory structures. When passed to our pipeline, we access the cloud
+                    directory recursively via our premium nodes, compile the elements, and extract direct unthrottled
+                    CDN access nodes. This bypasses the typical requirement to install the native TeraBox app.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="faq-item">
+                <button class="faq-question-btn" aria-expanded="false">
+                  <span>What are the developer API rate limits?</span>
+                  <span class="faq-icon">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="faq-answer-panel">
+                  <div class="faq-answer-content">
+                    Free standard portal keys do not allow API integrations. The Developer plan covers up to 5,000 API
+                    extractions per 24 hours (with a burst limit of 30 requests/minute). The Enterprise plan provides
+                    completely unthrottled burst capabilities across custom allocated node IPs.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 5 -->
+              <div class="faq-item">
+                <button class="faq-question-btn" aria-expanded="false">
+                  <span>How can I extract audio tracks only?</span>
+                  <span class="faq-icon">
+                    <svg viewBox="0 0 24 24">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="faq-answer-panel">
+                  <div class="faq-answer-content">
+                    In the quality options dropdown menu under the primary URL search bar, select "MP3 Audio (Highest
+                    Quality)". The server will automatically demux the video container streams and deliver a pure,
+                    high-bitrate MP3 audio stream file.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Contact Form with Validation -->
+          <div class="contact-card">
+            <h2>Send a Message</h2>
+            <p>Have individual enterprise inquiries or encountered a parsing bug? Reach our engineers directly.</p>
+
+            <!-- Contact Channels Grid -->
+            <div class="contact-channels">
+              <a href="mailto:admin@sudhirxd.in" class="channel-card">
+                <div class="channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="channel-info">
+                  <span class="channel-label">Email</span>
+                  <span class="channel-link" title="admin@sudhirxd.in">admin@sudhirxd.in</span>
+                </div>
+              </a>
+              <a href="https://www.instagram.com/sudhirxd.in" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <div class="channel-info">
+                  <span class="channel-label">Instagram</span>
+                  <span class="channel-link" title="www.instagram.com/sudhirxd.in">sudhirxd.in</span>
+                </div>
+              </a>
+              <a href="https://github.com/sudheer729" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </div>
+                <div class="channel-info">
+                  <span class="channel-label">GitHub</span>
+                  <span class="channel-link" title="www.github.com/sudheer727">sudheer727</span>
+                </div>
+              </a>
+              <a href="https://t.me/Sudhirxd" target="_blank" rel="noopener noreferrer" class="channel-card">
+                <div class="channel-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </div>
+                <div class="channel-info">
+                  <span class="channel-label">Telegram</span>
+                  <span class="channel-link" title="t.me/Sudhirxd">t.me/Sudhirxd</span>
+                </div>
+              </a>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name</label>
+                <div class="form-input-wrapper">
+                  <input type="text" class="form-input" id="contact-name" name="name" placeholder="John Doe">
+                  <div class="validation-msg" id="msg-name">Name is required (minimum 3 characters).</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email Address</label>
+                <div class="form-input-wrapper">
+                  <input type="email" class="form-input" id="contact-email" name="email" placeholder="john@example.com">
+                  <div class="validation-msg" id="msg-email">Please enter a valid email address.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-subject">Inquiry Subject</label>
+                <div class="form-input-wrapper">
+                  <input type="text" class="form-input" id="contact-subject" name="subject"
+                    placeholder="Bug report / API inquiry">
+                  <div class="validation-msg" id="msg-subject">Subject is required (minimum 5 characters).</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Detailed Message</label>
+                <div class="form-input-wrapper">
+                  <textarea class="form-input" id="contact-message" name="message"
+                    placeholder="Please provide URLs or details relating to your request..."></textarea>
+                  <div class="validation-msg" id="msg-message">Message must be at least 15 characters long.</div>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <svg viewBox="0 0 24 24">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span>Submit Inquiry</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-container">
+      <div class="footer-copyright">
+        &copy; 2026 XDOWNDER. All rights reserved. Powered by Low-Latency Edge Nodes.
+      </div>
+      <div class="social-links">
+        <a href="https://www.github.com/sudheer729" class="social-link" target="_blank" rel="noopener noreferrer"
+          aria-label="Github Profile">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/sudhirxd.in" class="social-link" target="_blank" rel="noopener noreferrer"
+          aria-label="Instagram Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://t.me/Sudhirxd" class="social-link" target="_blank" rel="noopener noreferrer"
+          aria-label="Telegram Channel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top trigger -->
+  <button class="back-to-top" id="back-to-top-btn" aria-label="Back to top of page">
+    <svg viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <!-- Submit Toast Notification -->
+  <div class="toast" id="toast-notification" role="alert" aria-live="assertive">
+    <div class="toast-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+    </div>
+    <div id="toast-message">Inquiry sent successfully!</div>
+  </div>
+
+
+  <!-- -------------------------------------------------------------
+       11. JAVASCRIPT: ROUTING, canvas, ANIMATIONS, FORMS, INTERACTIVITY
+       ------------------------------------------------------------- -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* ================= 1. LIGHT/DARK THEME TOGGLE ================= */
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      const themeIconPath = document.getElementById("theme-icon-path");
+
+      // Theme icon SVG paths
+      const sunPath = "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z";
+      const moonPath = "M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z";
+
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+
+        if (theme === "dark") {
+          themeIconPath.setAttribute("d", moonPath);
+          themeToggleBtn.setAttribute("aria-label", "Switch to light theme");
+        } else {
+          themeIconPath.setAttribute("d", sunPath);
+          themeToggleBtn.setAttribute("aria-label", "Switch to dark theme");
+        }
+      }
+
+      // Load saved or systems theme preference
+      const savedTheme = localStorage.getItem("theme");
+      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      if (savedTheme) {
+        setTheme(savedTheme);
+      } else {
+        setTheme(systemPrefersDark ? "dark" : "light");
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.getAttribute("data-theme");
+        setTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+
+
+      /* ================= 2. MOBILE MENU & OVERLAYS ================= */
+      const hamburger = document.getElementById("hamburger-menu");
+      const navMenu = document.getElementById("nav-menu");
+      const navOverlay = document.getElementById("nav-overlay");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      function toggleMobileMenu() {
+        const isOpen = navMenu.classList.toggle("open");
+        hamburger.classList.toggle("open");
+        navOverlay.classList.toggle("open");
+        hamburger.setAttribute("aria-expanded", isOpen);
+      }
+
+      function closeMobileMenu() {
+        navMenu.classList.remove("open");
+        hamburger.classList.remove("open");
+        navOverlay.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+      }
+
+      hamburger.addEventListener("click", toggleMobileMenu);
+      navOverlay.addEventListener("click", closeMobileMenu);
+      navLinks.forEach(link => link.addEventListener("click", closeMobileMenu));
+
+
+      /* ================= 3. SPA ROUTING VIEW SWITCHER ================= */
+      const views = document.querySelectorAll(".page-view");
+
+      function handleRoute() {
+        const hash = window.location.hash || "#home";
+        let activeViewId = "page-home";
+
+        if (hash === "#integrations") activeViewId = "page-integrations";
+        else if (hash === "#api-pricing") activeViewId = "page-api-pricing";
+        else if (hash === "#support") activeViewId = "page-support";
+
+        views.forEach(view => {
+          if (view.id === activeViewId) {
+            view.classList.add("active");
+          } else {
+            view.classList.remove("active");
+          }
+        });
+
+        // Update nav link active styling
+        navLinks.forEach(link => {
+          if (link.getAttribute("href") === hash) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        });
+
+        // Scroll to top on routing
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      window.addEventListener("hashchange", handleRoute);
+      // Initialize routing check
+      handleRoute();
+
+
+      /* ================= 4. INTERACTIVE PARTICLES CANVAS ================= */
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let particles = [];
+      let mouse = { x: null, y: null, radius: 150 };
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        initParticles();
+      }
+
+      class Particle {
+        constructor(x, y, dx, dy, size) {
+          this.x = x;
+          this.y = y;
+          this.dx = dx;
+          this.dy = dy;
+          this.size = size;
+        }
+
+        draw() {
+          // Dynamic theme colors inside canvas rendering
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+          ctx.fillStyle = isDark ? "rgba(255, 174, 174, 0.45)" : "rgba(201, 181, 156, 0.45)";
+          ctx.fill();
+        }
+
+        update() {
+          if (this.x > canvas.width || this.x < 0) this.dx = -this.dx;
+          if (this.y > canvas.height || this.y < 0) this.dy = -this.dy;
+
+          // Mouse interaction (gravity pull)
+          let distanceX = mouse.x - this.x;
+          let distanceY = mouse.y - this.y;
+          let distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+
+          if (distance < mouse.radius) {
+            if (mouse.x < this.x && this.x < canvas.width - this.size * 10) this.x += 1.5;
+            if (mouse.x > this.x && this.x > this.size * 10) this.x -= 1.5;
+            if (mouse.y < this.y && this.y < canvas.height - this.size * 10) this.y += 1.5;
+            if (mouse.y > this.y && this.y > this.size * 10) this.y -= 1.5;
+          }
+
+          this.x += this.dx;
+          this.y += this.dy;
+
+          this.draw();
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        // Scale particle count based on screen size
+        let particleCount = Math.floor((canvas.width * canvas.height) / 11000);
+        particleCount = Math.min(particleCount, 120); // capped for performance
+
+        for (let i = 0; i < particleCount; i++) {
+          let size = Math.random() * 2 + 1.5;
+          let x = Math.random() * (canvas.width - size * 2) + size;
+          let y = Math.random() * (canvas.height - size * 2) + size;
+          let dx = (Math.random() - 0.5) * 0.75;
+          let dy = (Math.random() - 0.5) * 0.75;
+          particles.push(new Particle(x, y, dx, dy, size));
+        }
+      }
+
+      function animateParticles() {
+        requestAnimationFrame(animateParticles);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+        }
+        connectParticles();
+      }
+
+      function connectParticles() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        let maxDistance = 140;
+
+        for (let a = 0; a < particles.length; a++) {
+          for (let b = a; b < particles.length; b++) {
+            let dx = particles[a].x - particles[b].x;
+            let dy = particles[a].y - particles[b].y;
+            let distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < maxDistance) {
+              let opacity = 1 - (distance / maxDistance);
+              ctx.strokeStyle = isDark
+                ? `rgba(255, 174, 174, ${opacity * 0.14})`
+                : `rgba(201, 181, 156, ${opacity * 0.18})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particles[a].x, particles[a].y);
+              ctx.lineTo(particles[b].x, particles[b].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.x;
+        mouse.y = e.y;
+      });
+      window.addEventListener("mouseout", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      resizeCanvas();
+      animateParticles();
+
+
+      /* ================= 5. INTERACTIVE DOWNLOADER CONSOLE PIPELINE ================= */
+      const urlInput = document.getElementById("downloader-url");
+      const btnPaste = document.getElementById("btn-paste");
+      const btnClear = document.getElementById("btn-clear");
+      const btnTriggerDownload = document.getElementById("btn-trigger-download");
+      const platformBadge = document.getElementById("detected-platform-badge");
+      const detectorText = document.getElementById("detector-text");
+      const detectorIcon = document.getElementById("detector-icon");
+
+      const pipeline = document.getElementById("downloader-pipeline");
+      const progressFill = document.getElementById("pipeline-progress");
+      const statusText = document.getElementById("pipeline-status-text");
+      const speedIndicator = document.getElementById("pipeline-speed");
+      const logStepsContainer = document.getElementById("pipeline-log-steps");
+      const completedBtn = document.getElementById("btn-mock-file");
+
+      // Platform detection patterns
+      const platforms = [
+        { name: "YouTube", pattern: /(youtube\.com|youtu\.be)/i, icon: "🎥" },
+        { name: "Pinterest", pattern: /(pinterest\.com|pin\.it)/i, icon: "📌" },
+        { name: "Snapchat", pattern: /snapchat\.com/i, icon: "👻" },
+        { name: "TeraBox", pattern: /(terabox\.com|terabox\.app|1024terabox\.com|1024tera\.com|teraboxshare\.com|teraboxapp\.com|nephobox\.com|mirrorbox\.com|momerybox\.com|freeterabox\.com|teraboxlink\.com|4funbox\.com|dubox\.com)/i, icon: "📦" },
+        { name: "Instagram", pattern: /instagram\.com/i, icon: "📸" },
+        { name: "Facebook", pattern: /(facebook\.com|fb\.watch)/i, icon: "👥" }
+      ];
+
+      function detectPlatform(val) {
+        if (!val.trim()) {
+          platformBadge.classList.remove("detected");
+          btnClear.style.display = "none";
+          return;
+        }
+
+        btnClear.style.display = "flex";
+        let detected = false;
+
+        for (let p of platforms) {
+          if (p.pattern.test(val)) {
+            detectorText.textContent = `${p.icon} ${p.name} link detected`;
+            platformBadge.classList.add("detected");
+            detected = true;
+            break;
+          }
+        }
+
+        if (!detected) {
+          detectorText.textContent = "🔗 Generic URL scraper mode";
+          platformBadge.classList.add("detected");
+        }
+      }
+
+      urlInput.addEventListener("input", (e) => detectPlatform(e.target.value));
+
+      btnPaste.addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          urlInput.value = text;
+          detectPlatform(text);
+          showToast("URL pasted from clipboard!");
+        } catch (err) {
+          showToast("Clipboard read blocked by browser permissions.");
+        }
+      });
+
+      btnClear.addEventListener("click", () => {
+        urlInput.value = "";
+        platformBadge.classList.remove("detected");
+        btnClear.style.display = "none";
+        urlInput.focus();
+
+        // Hide results card when clearing input
+        const rc = document.getElementById("media-results-card");
+        if (rc) {
+          rc.style.display = "none";
+          rc.innerHTML = "";
+        }
+      });
+
+      let downloadingActive = false;
+
+      // Format duration from seconds to MM:SS or HH:MM:SS
+      function formatDuration(sec) {
+        if (!sec) return "";
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = Math.floor(sec % 60);
+        if (h > 0) {
+          return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+        return `${m}:${s.toString().padStart(2, '0')}`;
+      }
+
+      // Action to trigger cross-origin file downloads safely
+      function triggerDirectDownload(url, filename) {
+        showToast("Initiating download...");
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      // Dynamic rendering of media extraction results grouped by category
+      function renderResultsCard(platformName, data) {
+        const resultsCard = document.getElementById("media-results-card");
+        if (!resultsCard) return;
+        resultsCard.style.display = "block";
+
+        let title = "";
+        let thumbnailUrl = "";
+        let durationText = "";
+        let platformIcon = "";
+        let platformLabel = "";
+
+        let videoWithAudio = [];
+        let videoOnly = [];
+        let audioOnly = [];
+        let extraFiles = [];
+
+        if (platformName === "youtube") {
+          title = data.title || "YouTube Video";
+          thumbnailUrl = data.thumbnail || "";
+          durationText = data.duration ? formatDuration(data.duration) : "";
+          platformIcon = "🎥";
+          platformLabel = "YouTube";
+
+          const medias = data.medias || [];
+
+          medias.forEach(media => {
+            if (media.type === "audio") {
+              audioOnly.push({
+                label: media.label || media.quality || "Audio Track",
+                ext: media.ext || "m4a",
+                fps: null,
+                audioQuality: media.audioQuality,
+                audioSampleRate: media.audioSampleRate,
+                bitrate: media.bitrate,
+                url: media.url
+              });
+            } else if (media.type === "video") {
+              const hasAudio = media.is_audio === true ||
+                (media.audioQuality && media.audioQuality !== null) ||
+                (media.mimeType && media.mimeType.includes("mp4a"));
+
+              const item = {
+                label: media.label || media.quality || "Video Stream",
+                ext: media.ext || "mp4",
+                fps: media.fps,
+                bitrate: media.bitrate,
+                width: media.width,
+                height: media.height,
+                url: media.url
+              };
+
+              if (hasAudio) {
+                videoWithAudio.push(item);
+              } else {
+                videoOnly.push(item);
+              }
+            }
+          });
+
+          if (data.thumbnail) {
+            extraFiles.push({
+              label: "High Resolution Thumbnail",
+              ext: "jpg",
+              type: "image",
+              url: data.thumbnail
+            });
+          }
+        } else if (platformName === "pinterest") {
+          title = "Pinterest Video Pin";
+          platformIcon = "📌";
+          platformLabel = "Pinterest";
+          thumbnailUrl = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="101" viewBox="0 0 180 101"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23e60023"/><stop offset="100%" stop-color="%23ad081b"/></linearGradient></defs><rect width="180" height="101" fill="url(%23g)"/><circle cx="90" cy="50" r="24" fill="white"/><path d="M90 32c-9.9 0-18 8.1-18 18 0 7.6 4.7 14.1 11.4 16.7-.2-1.4-.4-3.6 0-5.2.4-1.4 2.5-10.6 2.5-10.6s-.6-1.3-.6-3.2c0-3 1.7-5.3 3.9-5.3 1.9 0 2.8 1.4 2.8 3.1 0 1.9-1.2 4.7-1.8 7.3-.5 2.2 1.1 4 3.3 4 3.9 0 6.9-4.1 6.9-10.1 0-5.3-3.8-9-9.2-9-6.3 0-10 4.7-10 9.6 0 1.9.7 3.9 1.6 5 .2.3.3.5.2.8l-.6 2.5c-.1.4-.3.5-.7.3-2.6-1.2-4.2-5-4.2-8 0-6.5 4.7-12.5 13.7-12.5 7.2 0 12.8 5.1 12.8 12 0 7.2-4.5 13-10.8 13-2.2 0-4.3-1.1-5-2.5 0 0-1.1 4.2-1.4 5.3-.5 1.9-1.8 4.3-2.7 5.7 1.7.5 3.5.8 5.4.8 9.9 0 18-8.1 18-18s-8.1-18-18-18z" fill="%23e60023"/></svg>`;
+
+          videoWithAudio.push({
+            label: "Video (Original Quality)",
+            ext: "mp4",
+            fps: 30,
+            url: data.video
+          });
+        } else if (platformName === "snapchat") {
+          title = "Snapchat Spotlight Video";
+          platformIcon = "👻";
+          platformLabel = "Snapchat";
+          thumbnailUrl = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="180" height="101" viewBox="0 0 180 101"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23fffc00"/><stop offset="100%" stop-color="%23f7f400"/></linearGradient></defs><rect width="180" height="101" fill="url(%23g)"/><path d="M90 32c-7.3 0-12.4 4.5-12.4 10.9 0 2.2.8 4.3 2 5.6-.4.5-.7 1.2-.7 2 0 1.2.9 2.2 2.1 2.2.3 0 .6-.1.8-.2.8 2 2.6 3.5 5.2 3.8-.4 1.1-.9 2.3-.9 3.5 0 2.1 2.2 3.2 4.9 3.2s4.9-1.1 4.9-3.2c0-1.2-.5-2.4-.9-3.5 2.6-.3 4.4-1.8 5.2-3.8.2.1.5.2.8.2 1.2 0 2.1-1 2.1-2.2 0-.8-.3-1.5-.7-2 1.2-1.3 2-3.4 2-5.6 0-6.4-5.1-10.9-12.4-10.9z" fill="black"/></svg>`;
+
+          videoWithAudio.push({
+            label: "Video (Original Quality)",
+            ext: "mp4",
+            fps: 30,
+            url: data.video
+          });
+        } else if (platformName === "instagram") {
+          title = data.caption || "Instagram Video";
+          thumbnailUrl = data.image || "";
+          platformIcon = "📸";
+          platformLabel = "Instagram";
+
+          videoWithAudio.push({
+            label: "Video (Reel Quality)",
+            ext: "mp4",
+            fps: 30,
+            url: data.video
+          });
+
+          if (data.image) {
+            extraFiles.push({
+              label: "Cover Image",
+              ext: "jpg",
+              type: "image",
+              url: data.image
+            });
+          }
+        } else if (platformName === "facebook") {
+          const v = data.video || {};
+          title = v.title || "Facebook Video";
+          thumbnailUrl = v.thumbnail || "";
+          durationText = v.duration ? formatDuration(v.duration) : "";
+          platformIcon = "👥";
+          platformLabel = "Facebook";
+
+          if (v.hd) {
+            videoWithAudio.push({
+              label: "Video (HD Quality)",
+              ext: "mp4",
+              fps: 30,
+              url: v.hd
+            });
+          }
+          if (v.sd) {
+            videoWithAudio.push({
+              label: "Video (SD Quality)",
+              ext: "mp4",
+              fps: 30,
+              url: v.sd
+            });
+          }
+          if (v.thumbnail) {
+            extraFiles.push({
+              label: "Video Cover",
+              ext: "jpg",
+              type: "image",
+              url: v.thumbnail
+            });
+          }
+        } else if (platformName === "terabox") {
+          title = "TeraBox Shared Files";
+          platformIcon = "📦";
+          platformLabel = "TeraBox";
+
+          const files = data.data || [];
+          if (files.length > 0) {
+            thumbnailUrl = files[0].thumbnail || "";
+            title = files[0].file_name || "TeraBox Files";
+          }
+
+          files.forEach(file => {
+            const ext = (file.extension || ".zip").replace(".", "").toLowerCase();
+            const isVideo = ["mp4", "mkv", "avi", "mov", "webm"].includes(ext);
+
+            const item = {
+              label: file.file_name || "Download File",
+              ext: ext,
+              fileSize: file.file_size || "N/A",
+              url: file.download_url,
+              streamUrl: file.stream_final_url || ""
+            };
+
+            if (isVideo) {
+              videoWithAudio.push(item);
+            } else {
+              extraFiles.push({
+                label: file.file_name || "File Archive",
+                ext: ext,
+                fileSize: file.file_size || "N/A",
+                type: "file",
+                url: file.download_url
+              });
+            }
+          });
+        } else {
+          // Generic Scraper
+          title = "Extracted Media File";
+          platformIcon = "🔗";
+          platformLabel = "Web Scraper";
+
+          const mediaUrl = data.video || data.url || data.download_url || "";
+          thumbnailUrl = data.thumbnail || data.image || "";
+
+          if (mediaUrl) {
+            videoWithAudio.push({
+              label: "Direct Media Link",
+              ext: "mp4",
+              fps: 30,
+              url: mediaUrl
+            });
+          }
+        }
+
+        const thumbnailHtml = thumbnailUrl ? `
+          <div class="media-thumbnail-wrapper">
+            <img src="${thumbnailUrl}" class="media-thumbnail" alt="${title}" onerror="this.closest('.media-thumbnail-wrapper').style.display='none';">
+            ${durationText ? `<span class="media-duration">${durationText}</span>` : ''}
+          </div>
+        ` : '';
+
+        let html = `
+          <div class="media-header">
+            ${thumbnailHtml}
+            <div class="media-info">
+              <h3 class="media-title">${title}</h3>
+              <div class="media-meta-row">
+                <span class="media-meta-badge platform">${platformIcon} ${platformLabel}</span>
+                ${durationText ? `<span class="media-meta-badge">⏱️ ${durationText}</span>` : ''}
+                <span class="media-meta-badge">✓ Link Active</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="media-category-tabs" id="media-category-tabs">
+        `;
+
+        const tabs = [];
+        if (videoWithAudio.length > 0) tabs.push({ id: "video-with-audio", label: "🎥 Video", icon: "video", data: videoWithAudio });
+        if (videoOnly.length > 0) tabs.push({ id: "video-only", label: "🔇 Video Only", icon: "video-only", data: videoOnly });
+        if (audioOnly.length > 0) tabs.push({ id: "audio-only", label: "🎵 Audio", icon: "audio", data: audioOnly });
+        if (extraFiles.length > 0) {
+          const tabLabel = platformName === "terabox" ? "📁 Files" : "🖼️ Image";
+          tabs.push({ id: "extra-files", label: tabLabel, icon: "image", data: extraFiles });
+        }
+
+        tabs.forEach((tab, index) => {
+          html += `
+            <button class="category-tab-btn ${index === 0 ? 'active' : ''}" data-tab-id="${tab.id}">
+              ${tab.label} (${tab.data.length})
+            </button>
+          `;
+        });
+
+        html += `
+          </div>
+          <div class="formats-container" id="formats-container">
+        `;
+
+        tabs.forEach((tab, index) => {
+          html += `
+            <div class="formats-tab-content ${index === 0 ? 'active' : ''}" id="tab-content-${tab.id}">
+              <div class="formats-grid">
+          `;
+
+          tab.data.forEach(item => {
+            let detailsHtml = "";
+            if (tab.id === "audio-only") {
+              detailsHtml = `
+                <div class="format-detail-item">
+                  <span>Quality:</span>
+                  <span class="format-detail-val">${item.audioQuality ? item.audioQuality.replace('AUDIO_QUALITY_', '') : 'N/A'}</span>
+                </div>
+                <div class="format-detail-item">
+                  <span>Bitrate:</span>
+                  <span class="format-detail-val">${item.bitrate ? Math.round(item.bitrate / 1000) + ' kbps' : 'N/A'}</span>
+                </div>
+              `;
+            } else if (tab.id === "extra-files") {
+              if (item.type === "file") {
+                detailsHtml = `
+                  <div class="format-detail-item">
+                    <span>Format:</span>
+                    <span class="format-detail-val">${item.ext.toUpperCase()} Archive</span>
+                  </div>
+                  <div class="format-detail-item">
+                    <span>File Size:</span>
+                    <span class="format-detail-val">${item.fileSize || 'N/A'}</span>
+                  </div>
+                `;
+              } else {
+                detailsHtml = `
+                  <div class="format-detail-item">
+                    <span>Format:</span>
+                    <span class="format-detail-val">JPEG Image</span>
+                  </div>
+                  <div class="format-detail-item">
+                    <span>Resolution:</span>
+                    <span class="format-detail-val">High Res</span>
+                  </div>
+                `;
+              }
+            } else {
+              detailsHtml = `
+                <div class="format-detail-item">
+                  <span>FPS:</span>
+                  <span class="format-detail-val">${item.fps || '30'}</span>
+                </div>
+                <div class="format-detail-item">
+                  <span>Audio Track:</span>
+                  <span class="format-detail-val">${tab.id === 'video-with-audio' ? 'Yes' : 'No'}</span>
+                </div>
+              `;
+              if (item.fileSize) {
+                detailsHtml += `
+                  <div class="format-detail-item">
+                    <span>File Size:</span>
+                    <span class="format-detail-val">${item.fileSize}</span>
+                  </div>
+                `;
+              }
+            }
+
+            if (item.bitrate && data.duration) {
+              const estimatedBytes = (item.bitrate * data.duration) / 8;
+              const estimatedMB = (estimatedBytes / (1024 * 1024)).toFixed(1);
+              detailsHtml += `
+                <div class="format-detail-item">
+                  <span>Est. Size:</span>
+                  <span class="format-detail-val">${estimatedMB} MB</span>
+                </div>
+              `;
+            }
+
+            html += `
+              <div class="format-card">
+                <div>
+                  <div class="format-card-header">
+                    <span class="format-label" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;" title="${item.label}">${item.label}</span>
+                    <span class="format-badge">${item.ext}</span>
+                  </div>
+                  <div class="format-details">
+                    ${detailsHtml}
+                  </div>
+                </div>
+                
+                <div class="format-card-actions" style="display: flex; gap: 0.5rem; width: 100%; margin-top: 1rem;">
+                  <button class="format-dl-btn" data-url="${item.url}" data-filename="${title.substring(0, 30).replace(/[^a-zA-Z0-9]/g, '_')}.${item.ext}" style="flex: 1;">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Download</span>
+                  </button>
+                  ${item.streamUrl ? `
+                    <button class="format-dl-btn stream-btn" data-url="${item.streamUrl}" style="flex: 1; background: rgba(201, 181, 156, 0.15); border-color: var(--accent-camel); color: var(--text-primary); padding: 0.5rem 0.25rem; font-size: 0.8rem;">
+                      <span>⚡ Stream HLS</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          });
+
+          html += `
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          </div>
+        `;
+
+        resultsCard.innerHTML = html;
+
+        // Dynamic category tabs listeners
+        const categoryButtons = resultsCard.querySelectorAll(".category-tab-btn");
+        const tabContents = resultsCard.querySelectorAll(".formats-tab-content");
+
+        categoryButtons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            categoryButtons.forEach(b => b.classList.remove("active"));
+            tabContents.forEach(c => c.classList.remove("active"));
+
+            btn.classList.add("active");
+            const activeTabId = btn.getAttribute("data-tab-id");
+            resultsCard.querySelector(`#tab-content-${activeTabId}`).classList.add("active");
+          });
+        });
+
+        // Download and Stream handlers
+        const dlButtons = resultsCard.querySelectorAll(".format-dl-btn");
+        dlButtons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            const url = btn.getAttribute("data-url");
+            const filename = btn.getAttribute("data-filename");
+            if (url) {
+              if (btn.classList.contains("stream-btn")) {
+                showToast("Opening live stream link...");
+                window.open(url, "_blank");
+              } else {
+                triggerDirectDownload(url, filename);
+              }
+            }
+          });
+        });
+      }
+
+      btnTriggerDownload.addEventListener("click", () => {
+        if (downloadingActive) return;
+
+        const val = urlInput.value.trim();
+        if (!val) {
+          showToast("Please enter or paste a valid link first!");
+          return;
+        }
+
+        let platformName = "";
+        let apiUrl = "";
+        let platformLabel = "";
+
+        if (/(youtube\.com|youtu\.be)/i.test(val)) {
+          platformName = "youtube";
+          platformLabel = "YouTube";
+          apiUrl = `https://downloder-gamma.vercel.app/api/download?platform=youtube&url=${encodeURIComponent(val)}`;
+        } else if (/(pinterest\.com|pin\.it)/i.test(val)) {
+          platformName = "pinterest";
+          platformLabel = "Pinterest";
+          apiUrl = `https://api.codetabs.com/v1/proxy/?quest=https://downloder-cyan.vercel.app/pin?video=${encodeURIComponent(val)}`;
+        } else if (/snapchat\.com/i.test(val)) {
+          platformName = "snapchat";
+          platformLabel = "Snapchat";
+          apiUrl = `https://api.codetabs.com/v1/proxy/?quest=https://downloder-cyan.vercel.app/snap?video=${encodeURIComponent(val)}`;
+        } else if (/instagram\.com/i.test(val)) {
+          platformName = "instagram";
+          platformLabel = "Instagram";
+          apiUrl = `https://api.codetabs.com/v1/proxy/?quest=https://downloder-cyan.vercel.app/insta?video=${encodeURIComponent(val)}`;
+        } else if (/(facebook\.com|fb\.watch)/i.test(val)) {
+          platformName = "facebook";
+          platformLabel = "Facebook";
+          apiUrl = `https://api.codetabs.com/v1/proxy/?quest=https://downloder-cyan.vercel.app/fb?video=${encodeURIComponent(val)}`;
+        } else if (/(terabox\.com|terabox\.app|1024terabox\.com|1024tera\.com|teraboxshare\.com|teraboxapp\.com|nephobox\.com|mirrorbox\.com|momerybox\.com|freeterabox\.com|teraboxlink\.com|4funbox\.com|dubox\.com)/i.test(val)) {
+          platformName = "terabox";
+          platformLabel = "TeraBox";
+          apiUrl = `https://gold-newt-367030.hostingersite.com/tera.php?url=${encodeURIComponent(val)}`;
+        } else {
+          platformName = "generic";
+          platformLabel = "Generic Scraper";
+          apiUrl = `https://api.codetabs.com/v1/proxy/?quest=https://downloder-cyan.vercel.app/dl?video=${encodeURIComponent(val)}`;
+        }
+
+        downloadingActive = true;
+        btnTriggerDownload.style.opacity = "0.5";
+        btnTriggerDownload.style.pointerEvents = "none";
+        completedBtn.style.display = "none";
+
+        // Hide previous results
+        const resultsCard = document.getElementById("media-results-card");
+        if (resultsCard) {
+          resultsCard.style.display = "none";
+          resultsCard.innerHTML = "";
+        }
+
+        // Open downloader dashboard console
+        pipeline.style.display = "block";
+        logStepsContainer.innerHTML = "";
+        progressFill.style.width = "0%";
+        statusText.textContent = "Connecting to API parser...";
+        speedIndicator.textContent = "0.0 MB/s";
+
+        addLogStep("Handshaking Secure Socket Tunnel (SSL)...", "active");
+
+        let progress = 0;
+        let speed = 0;
+
+        // Speed updates
+        const speedInterval = setInterval(() => {
+          speed = (Math.random() * 45 + 75).toFixed(1);
+          speedIndicator.textContent = `${speed} MB/s`;
+        }, 400);
+
+        // Progress loading updates
+        const progressInterval = setInterval(() => {
+          if (progress < 85) {
+            progress += Math.random() * 8 + 4;
+          } else if (progress < 95) {
+            progress += Math.random() * 0.5 + 0.1;
+          }
+          progressFill.style.width = `${Math.min(progress, 98)}%`;
+          statusText.textContent = `Resolving media streams: ${Math.floor(progress)}%`;
+        }, 150);
+
+        function addLogStep(text, stateClass) {
+          const el = document.createElement("div");
+          el.className = `pipeline-step ${stateClass}`;
+          el.innerHTML = stateClass === "active" ? `⚡ ${text}` : `✓ ${text}`;
+          logStepsContainer.appendChild(el);
+          logStepsContainer.scrollTop = logStepsContainer.scrollHeight;
+        }
+
+        function markLastStepSuccess() {
+          const lastStep = logStepsContainer.querySelector(".pipeline-step.active");
+          if (lastStep) {
+            lastStep.classList.remove("active");
+            lastStep.classList.add("success");
+            lastStep.innerHTML = `✓ ${lastStep.innerHTML.substring(2)}`;
+          }
+        }
+
+        addLogStep(`Requesting extraction for ${platformLabel}...`, "active");
+
+        fetch(apiUrl)
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then(data => {
+            clearInterval(progressInterval);
+            clearInterval(speedInterval);
+
+            markLastStepSuccess();
+            addLogStep("Parsing metadata payload...", "active");
+
+            let isSuccessful = false;
+            if ((platformName === "youtube" || platformName === "terabox") && data.success) {
+              isSuccessful = true;
+            } else if ((platformName === "pinterest" || platformName === "snapchat" || platformName === "instagram" || platformName === "facebook" || platformName === "generic") && data.status === "success") {
+              isSuccessful = true;
+            } else if (!data.success && (data.video || data.url || data.download_url)) {
+              isSuccessful = true;
+            }
+
+            if (!isSuccessful) {
+              throw new Error(data.message || "API extraction failed. Please try again.");
+            }
+
+            setTimeout(() => {
+              progressFill.style.width = "100%";
+              statusText.textContent = "Extraction complete!";
+              speedIndicator.textContent = "Done";
+
+              markLastStepSuccess();
+              addLogStep("Media package generated successfully.", "success");
+
+              renderResultsCard(platformName, data);
+
+              downloadingActive = false;
+              btnTriggerDownload.style.opacity = "1";
+              btnTriggerDownload.style.pointerEvents = "all";
+
+              if (resultsCard) {
+                resultsCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }
+            }, 800);
+          })
+          .catch(error => {
+            console.error("API error:", error);
+            clearInterval(progressInterval);
+            clearInterval(speedInterval);
+
+            markLastStepSuccess();
+            addLogStep(`Error: ${error.message}`, "active");
+            statusText.textContent = "Extraction failed!";
+            speedIndicator.textContent = "Error";
+
+            showToast(`Error: ${error.message}`);
+
+            downloadingActive = false;
+            btnTriggerDownload.style.opacity = "1";
+            btnTriggerDownload.style.pointerEvents = "all";
+          });
+      });
+
+
+      /* ================= 6. METRIC COUNTERS SPEED ANIMATIONS ================= */
+      const downloadsCountEl = document.getElementById("metric-downloads");
+      const nodesCountEl = document.getElementById("metric-nodes");
+
+      let initialDownloads = 14204502;
+      let initialNodes = 43;
+
+      setInterval(() => {
+        // Increment downloads counts periodically
+        initialDownloads += Math.floor(Math.random() * 3 + 1);
+        downloadsCountEl.textContent = initialDownloads.toLocaleString();
+
+        // Node count fluctuations
+        if (Math.random() > 0.85) {
+          initialNodes += Math.random() > 0.5 ? 1 : -1;
+          initialNodes = Math.max(38, Math.min(initialNodes, 48));
+          nodesCountEl.textContent = initialNodes;
+        }
+      }, 3000);
+
+
+      /* ================= 7. REVIEWS TESTIMONIAL SLIDER CAROUSEL ================= */
+      const track = document.getElementById("carousel-track");
+      const slides = Array.from(track.children);
+      const btnPrev = document.getElementById("carousel-prev");
+      const btnNext = document.getElementById("carousel-next");
+      const dotsNav = document.getElementById("carousel-dots");
+
+      let currentSlideIndex = 0;
+
+      // Generate indicators dots
+      slides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+        dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+        dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+        dotsNav.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsNav.children);
+
+      function updateSlidePosition() {
+        track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+
+        // Update dots state
+        dots.forEach((dot, index) => {
+          if (index === currentSlideIndex) {
+            dot.classList.add("active");
+          } else {
+            dot.classList.remove("active");
+          }
+        });
+      }
+
+      function nextSlide() {
+        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+        updateSlidePosition();
+      }
+
+      function prevSlide() {
+        currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+        updateSlidePosition();
+      }
+
+      btnNext.addEventListener("click", nextSlide);
+      btnPrev.addEventListener("click", prevSlide);
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          currentSlideIndex = index;
+          updateSlidePosition();
+        });
+      });
+
+      // Auto rotation slider every 7 seconds
+      let carouselInterval = setInterval(nextSlide, 7000);
+
+      const resetCarouselTimer = () => {
+        clearInterval(carouselInterval);
+        carouselInterval = setInterval(nextSlide, 7000);
+      };
+
+      btnNext.addEventListener("click", resetCarouselTimer);
+      btnPrev.addEventListener("click", resetCarouselTimer);
+      dots.forEach(dot => dot.addEventListener("click", resetCarouselTimer));
+
+
+      /* ================= 8. DEVELOPER API TABS CONTENT ROUTING ================= */
+      const apiCodeBlock = document.getElementById("api-code-block");
+      const apiTabs = document.querySelectorAll(".api-tab-btn");
+
+      const codeSnippets = {
+        curl: `<span class="code-comment"># Request high speed extraction endpoint</span>
+<span class="code-keyword">curl</span> -X POST "https://api.xdownder.com/v1/extract" \\
+  -H "Authorization: Bearer <span class="code-string">YOUR_API_TOKEN</span>" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    <span class="code-string">"url"</span>: <span class="code-string">"https://youtube.com/watch?v=dQw4w9WgXcQ"</span>,
+    <span class="code-string">"quality"</span>: <span class="code-string">"1080"</span>
+  }'`,
+
+        js: `<span class="code-keyword">const</span> <span class="code-function">fetch</span> = require(<span class="code-string">'node-fetch'</span>);
+
+<span class="code-keyword">async function</span> <span class="code-function">downloadMedia</span>() {
+  <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> <span class="code-function">fetch</span>(<span class="code-string">'https://api.xdownder.com/v1/extract'</span>, {
+    method: <span class="code-string">'POST'</span>,
+    headers: {
+      <span class="code-string">'Authorization'</span>: <span class="code-string">'Bearer YOUR_API_TOKEN'</span>,
+      <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span>
+    },
+    body: JSON.stringify({
+      url: <span class="code-string">'https://instagram.com/p/Cg...'</span>,
+      quality: <span class="code-string">'auto'</span>
+    })
+  });
+  
+  <span class="code-keyword">const</span> payload = <span class="code-keyword">await</span> response.json();
+  console.log(<span class="code-string">'Download Link:'</span>, payload.download_url);
+}`,
+
+        python: `<span class="code-keyword">import</span> requests
+
+api_url = <span class="code-string">"https://api.xdownder.com/v1/extract"</span>
+headers = {
+    <span class="code-string">"Authorization"</span>: <span class="code-string">"Bearer YOUR_API_TOKEN"</span>,
+    <span class="code-string">"Content-Type"</span>: <span class="code-string">"application/json"</span>
+}
+data = {
+    <span class="code-string">"url"</span>: <span class="code-string">"https://terabox.com/s/1..."</span>,
+    <span class="code-string">"quality"</span>: <span class="code-string">"auto"</span>
+}
+
+response = requests.post(api_url, headers=headers, json=data)
+result = response.json()
+print(<span class="code-string">f"Title: {result['title']}"</span>)
+print(<span class="code-string">f"URL: {result['download_url']}"</span>)`
+      };
+
+      function updateApiSnippet(lang) {
+        apiCodeBlock.innerHTML = codeSnippets[lang];
+      }
+
+      // Initial cURL load
+      updateApiSnippet("curl");
+
+      apiTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          apiTabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          updateApiSnippet(tab.dataset.lang);
+        });
+      });
+
+
+      /* ================= 9. PRICING ANNUALLY / MONTHLY SWITCHER ================= */
+      const pricingToggle = document.getElementById("pricing-toggle-checkbox");
+      const labelMonthly = document.getElementById("lbl-monthly");
+      const labelYearly = document.getElementById("lbl-yearly");
+
+      const priceDev = document.getElementById("price-developer");
+      const priceEnt = document.getElementById("price-enterprise");
+      const periodDev = document.getElementById("period-developer");
+      const periodEnt = document.getElementById("period-enterprise");
+
+      // Smooth numeric values transition
+      function animatePriceChange(element, start, end) {
+        let current = start;
+        const range = end - start;
+        const duration = 250; // ms
+        const steps = 15;
+        const stepTime = duration / steps;
+        let stepCount = 0;
+
+        const interval = setInterval(() => {
+          stepCount++;
+          current = Math.round(start + (range * (stepCount / steps)));
+          element.textContent = current;
+          if (stepCount >= steps) {
+            clearInterval(interval);
+            element.textContent = end;
+          }
+        }, stepTime);
+      }
+
+      pricingToggle.addEventListener("change", (e) => {
+        const isYearly = e.target.checked;
+
+        if (isYearly) {
+          labelYearly.style.opacity = "1";
+          labelMonthly.style.opacity = "0.5";
+
+          animatePriceChange(priceDev, 19, 15);
+          animatePriceChange(priceEnt, 89, 69);
+
+          periodDev.textContent = "/mo (billed annually)";
+          periodEnt.textContent = "/mo (billed annually)";
+        } else {
+          labelYearly.style.opacity = "0.5";
+          labelMonthly.style.opacity = "1";
+
+          animatePriceChange(priceDev, 15, 19);
+          animatePriceChange(priceEnt, 69, 89);
+
+          periodDev.textContent = "/mo";
+          periodEnt.textContent = "/mo";
+        }
+      });
+
+      // Dummy subscriptions feedback
+      document.getElementById("btn-subscribe-dev").addEventListener("click", () => {
+        showToast("Developer API checkout simulation triggered!");
+      });
+      document.getElementById("btn-subscribe-enterprise").addEventListener("click", () => {
+        showToast("Enterprise tier custom onboarding triggered!");
+      });
+
+
+      /* ================= 10. SEARCHABLE FAQ ACCORDIONS ================= */
+      const faqSearch = document.getElementById("faq-search");
+      const faqItems = document.querySelectorAll(".faq-item");
+      const questionButtons = document.querySelectorAll(".faq-question-btn");
+
+      // Toggle FAQ panel expanding heights
+      questionButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const answerPanel = item.querySelector(".faq-answer-panel");
+          const isActive = item.classList.contains("active");
+
+          // Collapse all others
+          faqItems.forEach(i => {
+            i.classList.remove("active");
+            i.querySelector(".faq-question-btn").setAttribute("aria-expanded", "false");
+            i.querySelector(".faq-answer-panel").style.maxHeight = "0";
+          });
+
+          if (!isActive) {
+            item.classList.add("active");
+            btn.setAttribute("aria-expanded", "true");
+            answerPanel.style.maxHeight = answerPanel.scrollHeight + "px";
+          }
+        });
+      });
+
+      // Filter FAQs items on typing
+      faqSearch.addEventListener("input", (e) => {
+        const term = e.target.value.toLowerCase();
+
+        faqItems.forEach(item => {
+          const qText = item.querySelector(".faq-question-btn span").textContent.toLowerCase();
+          const aText = item.querySelector(".faq-answer-content").textContent.toLowerCase();
+
+          if (qText.includes(term) || aText.includes(term)) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+
+
+      /* ================= 11. FORM CLIENT SIDE VALIDATIONS ================= */
+      const contactForm = document.getElementById("contact-form");
+      const inputs = contactForm.querySelectorAll(".form-input");
+
+      function validateInput(input) {
+        const value = input.value.trim();
+        const group = input.closest(".form-input-wrapper");
+        const msg = group.querySelector(".validation-msg");
+        let isValid = true;
+
+        if (input.name === "name") {
+          isValid = value.length >= 3;
+        } else if (input.name === "email") {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          isValid = emailRegex.test(value);
+        } else if (input.name === "subject") {
+          isValid = value.length >= 5;
+        } else if (input.name === "message") {
+          isValid = value.length >= 15;
+        }
+
+        if (isValid) {
+          input.classList.remove("invalid");
+          msg.style.display = "none";
+        } else {
+          input.classList.add("invalid");
+          msg.style.display = "block";
+        }
+
+        return isValid;
+      }
+
+      inputs.forEach(input => {
+        // Dynamic validate on blur and keyups
+        input.addEventListener("blur", () => validateInput(input));
+        input.addEventListener("input", () => {
+          if (input.classList.contains("invalid")) {
+            validateInput(input);
+          }
+        });
+      });
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let formIsValid = true;
+
+        inputs.forEach(input => {
+          const inputIsValid = validateInput(input);
+          if (!inputIsValid) formIsValid = false;
+        });
+
+        if (formIsValid) {
+          showToast("Inquiry submitted! Check email for receipt confirmation.");
+          contactForm.reset();
+          inputs.forEach(input => input.classList.remove("invalid"));
+        } else {
+          // Focus first invalid item
+          const firstInvalid = contactForm.querySelector(".form-input.invalid");
+          if (firstInvalid) firstInvalid.focus();
+        }
+      });
+
+
+      /* ================= 12. BACK TO TOP BUTTON ================= */
+      const backToTopBtn = document.getElementById("back-to-top-btn");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) {
+          backToTopBtn.classList.add("visible");
+        } else {
+          backToTopBtn.classList.remove("visible");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+
+      /* ================= 13. TOAST NOTIFIER SYSTEM ================= */
+      const toast = document.getElementById("toast-notification");
+      const toastMsg = document.getElementById("toast-message");
+      let toastTimeout;
+
+      function showToast(message) {
+        clearTimeout(toastTimeout);
+        toastMsg.textContent = message;
+        toast.classList.add("visible");
+
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove("visible");
+        }, 4000);
+      }
+
+
+      /* ================= 14. SCROLL FADE-IN ANIMATIONS ================= */
+      // Simple custom intersection observer setup
+      const faders = document.querySelectorAll(".integration-card, .pricing-card, .metric-card, .contact-card");
+
+      const fadeOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
+      };
+
+      // Set initial state styling
+      faders.forEach(el => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(25px)";
+        el.style.transition = "opacity 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)";
+      });
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+          observer.unobserve(entry.target);
+        });
+      }, fadeOptions);
+
+      faders.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+
+</html>
