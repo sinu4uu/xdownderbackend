@@ -4,15 +4,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="6qpR-R24YViuU5o3ponHqg-SK0gJMybA-yKRhjcY2AI" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="description"
-    content="XDOWNDER — Dedicated media downloader engine for YouTube, Spotify, TeraBox, Apple Music, Instagram, Facebook, Snapchat, and Pinterest.">
+    content="XDOWNDER — Free, fast online media downloader for YouTube, Instagram, Spotify, TikTok, TeraBox, Apple Music, Facebook, Snapchat, and Pinterest. No watermark, HD & 4K downloads.">
   <meta name="keywords"
-    content="xdowndor, youtube downloader, spotify downloader, terabox downloader, applemusic downloader, instagram downloader, facebook downloader, snapchat downloader, pinterest downloader">
-  <meta name="author" content="XDOWNDER Team">
-  <meta property="og:title" content="XDOWNDER — Dedicated Media Downloaders">
+    content="xdownder, xdowndor, youtube downloader, spotify downloader, tiktok downloader without watermark, terabox downloader, apple music downloader, instagram reels downloader, facebook video downloader, snapchat spotlight downloader, pinterest video downloader">
+  <meta name="author" content="XDOWNDER">
+  <meta name="theme-color" content="#FF5A43">
+  <meta property="og:site_name" content="XDOWNDER">
+  <meta property="og:title" content="XDOWNDER — Free Online All-in-One Media Downloader">
   <meta property="og:description"
-    content="Unthrottled multi-threaded media extraction powered by dedicated low-latency nodes.">
+    content="Download HD/4K videos, reels, and MP3 music from YouTube, Instagram, Spotify, TikTok, TeraBox, Apple Music, Facebook, Snapchat, and Pinterest in one click.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XDOWNDER — Free Online All-in-One Media Downloader">
+  <meta name="twitter:description"
+    content="Download HD/4K videos, reels, and MP3 music from YouTube, Instagram, Spotify, TikTok, TeraBox, Apple Music, Facebook, Snapchat, and Pinterest.">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+  <!-- Structured Data (WebApplication + FAQPage) for Search Ranking -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "XDOWNDER",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web, Windows",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online media downloader for YouTube, Instagram, Spotify, TikTok, TeraBox, Apple Music, Facebook, Snapchat, and Pinterest."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is XDOWNDER completely free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. XDOWNDER is 100% free with unlimited downloads for all supported platforms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install software or create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No installation or account registration is required. Paste any supported link and download directly in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Favicon link -->
   <link rel="icon" type="image/png" href="logo.png">
@@ -405,6 +457,7 @@
     .floating-social-card.sp { bottom: 34%; left: 2%; animation-delay: 1.6s; }
     .floating-social-card.fb { bottom: 36%; right: 2%; animation-delay: 2.3s; }
     .floating-social-card.pin { bottom: 10%; right: 10%; animation-delay: 1.9s; }
+    .floating-social-card.tt { bottom: 12%; left: 8%; animation-delay: 2.7s; }
 
     @keyframes floatBadge {
       0% { transform: translateY(0px) translateZ(0px) rotate(0deg); }
@@ -648,30 +701,62 @@
 
     .download-options-group {
       display: flex;
+      flex-direction: column;
       gap: 10px;
+      margin-top: 12px;
+    }
+
+    .dl-action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .opt-btn {
-      padding: 10px 20px;
+      padding: 12px 24px;
       border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      font-size: 0.86rem;
+      background: var(--primary-gradient);
+      border: none;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--text-heading);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-depth-btn);
       transition: all var(--transition);
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
     }
 
     .opt-btn:hover, .opt-btn.active {
-      background: var(--primary);
+      background: var(--primary-hover);
       color: #FFFFFF;
+      box-shadow: var(--shadow-depth-btn-hover);
+      transform: translateY(-2px);
+    }
+
+    .copy-link-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .copy-link-btn:hover {
+      color: var(--primary);
       border-color: var(--primary);
-      box-shadow: 0 6px 14px var(--primary-shadow);
+      background: var(--primary-light);
     }
 
     /* ==========================================================================
@@ -1143,10 +1228,123 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Top-Right Corner GitHub Triangle */
+    .github-corner-btn {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      z-index: 1001;
+      display: block;
+      line-height: 0;
+      overflow: hidden;
+      text-decoration: none;
+      filter: drop-shadow(-2px 2px 6px rgba(255, 90, 67, 0.25));
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .github-corner-btn svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .github-corner-btn:hover {
+      filter: drop-shadow(-3px 4px 10px rgba(255, 90, 67, 0.4));
+    }
+
+    .github-corner-btn:hover .octo-arm {
+      animation: octocat-wave 560ms ease-in-out;
+    }
+
+    @keyframes octocat-wave {
+      0%, 100% { transform: rotate(0); }
+      20%, 60% { transform: rotate(-25deg); }
+      40%, 80% { transform: rotate(10deg); }
+    }
+
+    .header-inner {
+      padding-right: 72px;
+    }
+
+    /* Top App & Extension Download Bar */
+    .app-download-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 992px) {
+      .app-download-strip {
+        justify-content: center;
+      }
+    }
+
+    .app-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(45, 30, 20, 0.05);
+      transition: var(--transition);
+    }
+
+    .app-dl-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(255, 90, 67, 0.14);
+    }
+
+    .app-dl-btn.coming-soon {
+      background: var(--bg-card-subtle);
+      color: var(--text-muted);
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .app-dl-btn.coming-soon:hover {
+      border-color: var(--border-color);
+      color: var(--text-muted);
+      transform: none;
+      box-shadow: 0 4px 12px rgba(45, 30, 20, 0.05);
+    }
+
+    .coming-soon-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- Top-Right Corner GitHub Triangle -->
+  <a href="https://github.com/Sudhirxd/XDOWNDER" target="_blank" rel="noopener noreferrer" class="github-corner-btn" aria-label="View XDOWNDER on GitHub" title="XDOWNDER on GitHub">
+    <svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true">
+      <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z" fill="var(--primary)"></path>
+      <path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="#FFFFFF" style="transform-origin: 130px 106px;" class="octo-arm"></path>
+      <path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="#FFFFFF" class="octo-body"></path>
+    </svg>
+  </a>
 
   <!-- ================= HEADER / NAVBAR ================= -->
   <header class="header">
@@ -1159,8 +1357,8 @@
         <ul class="nav-links">
           <li><a href="#downloaders" class="nav-link active">Downloaders</a></li>
           <li><a href="#features" class="nav-link">Features</a></li>
-          <li><a href="#api" class="nav-link">API Engine</a></li>
           <li><a href="#faq" class="nav-link">FAQ & Help</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
@@ -1177,8 +1375,8 @@
     <div class="mobile-menu-drawer" id="mobile-drawer">
       <a href="#downloaders" onclick="toggleMobileMenu()">Downloaders</a>
       <a href="#features" onclick="toggleMobileMenu()">Features</a>
-      <a href="#api" onclick="toggleMobileMenu()">API Engine</a>
       <a href="#faq" onclick="toggleMobileMenu()">FAQ & Help</a>
+      <a href="contact.html" onclick="toggleMobileMenu()">Contact Us</a>
     </div>
   </header>
 
@@ -1190,11 +1388,11 @@
       <!-- Hero Left Text Content -->
       <div class="hero-left">
         <h1 class="hero-title">
-          A <span class="highlight">Powerful</span> Media Downloader Engine
+          A <span class="highlight">Powerful</span> Media Downloader
         </h1>
 
         <p class="hero-description">
-          Unthrottled multi-threaded media extraction for YouTube, Spotify, TeraBox, Apple Music, Instagram, Facebook, Snapchat, and Pinterest.
+          Unthrottled multi-threaded media extraction for YouTube, Spotify, TikTok, TeraBox, Apple Music, Instagram, Facebook, Snapchat, and Pinterest.
         </p>
 
         <div class="hero-buttons">
@@ -1211,6 +1409,31 @@
             How It Works
             <span class="play-icon-circle">▶</span>
           </a>
+        </div>
+
+        <!-- Top App & Extension Downloads -->
+        <div class="app-download-strip" aria-label="Desktop, Extension and Mobile Downloads">
+          <a href="#" class="app-dl-btn" id="dl-windows-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+            </svg>
+            <span>Download for Windows</span>
+          </a>
+
+          <a href="#" class="app-dl-btn" id="dl-extension-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19.439 7.85c0-1.55-1.25-2.8-2.8-2.8h-1.6V3.5a2.5 2.5 0 0 0-5 0v1.55H6.5a2.5 2.5 0 0 0-2.5 2.5v3.54h1.55a2.5 2.5 0 0 1 0 5H4v3.41a2.5 2.5 0 0 0 2.5 2.5h3.54v-1.55a2.5 2.5 0 0 1 5 0V22h3.41a2.5 2.5 0 0 0 2.5-2.5v-3.41h-1.55a2.5 2.5 0 0 1 0-5h1.55V7.85z"/>
+            </svg>
+            <span>Extension</span>
+          </a>
+
+          <span class="app-dl-btn coming-soon" aria-disabled="true" title="Android app coming soon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+            </svg>
+            <span>Android</span>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </span>
         </div>
       </div>
 
@@ -1236,6 +1459,10 @@
 
           <div class="floating-social-card pin">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="#BD081C"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+          </div>
+
+          <div class="floating-social-card tt">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#000000"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68 6.34 6.34 0 0 0 9.35 22a6.33 6.33 0 0 0 6.32-6.32V8.4a8.27 8.27 0 0 0 4.84 1.54V6.5a4.85 4.85 0 0 1-.92-.01z"/></svg>
           </div>
 
           <!-- Server Graphic -->
@@ -1355,6 +1582,14 @@
         Pinterest
       </button>
 
+      <!-- 9. TikTok -->
+      <button class="tab-btn-card" onclick="switchPlatform('tiktok', this)">
+        <div class="tab-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#000000"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68 6.34 6.34 0 0 0 9.35 22a6.33 6.33 0 0 0 6.32-6.32V8.4a8.27 8.27 0 0 0 4.84 1.54V6.5a4.85 4.85 0 0 1-.92-.01z"/></svg>
+        </div>
+        TikTok
+      </button>
+
     </div>
 
     <!-- Active Downloader Panel -->
@@ -1420,6 +1655,7 @@
 
   <!-- ================= 4 KEY FEATURES GRID ================= -->
   <section class="container features-section" id="features">
+    <div id="about"></div>
     <div class="features-grid">
       
       <div class="feature-card">
@@ -1494,7 +1730,7 @@
           <span class="step-number-badge">2</span>
         </div>
         <h3 class="step-title">We Process</h3>
-        <p class="step-desc">Our backend engine extracts unthrottled high-speed stream links.</p>
+        <p class="step-desc">Our backend extracts unthrottled high-speed stream links.</p>
       </div>
 
       <div class="flow-arrow">
@@ -1542,26 +1778,6 @@
           Start Downloading Now
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ================= DEVELOPER API SECTION ================= -->
-  <section class="container api-section" id="api">
-    <div class="api-card">
-      <h2 style="font-size: 1.55rem; margin-bottom: 8px;">Developer API Integration</h2>
-      <p style="color: var(--text-body); margin-bottom: 24px;">Integrate our high-speed media extraction engine directly into your applications.</p>
-
-      <div class="api-tabs-header">
-        <button class="api-tab-btn active" onclick="switchApiTab('curl', this)">cURL</button>
-        <button class="api-tab-btn" onclick="switchApiTab('js', this)">JavaScript</button>
-        <button class="api-tab-btn" onclick="switchApiTab('python', this)">Python</button>
-      </div>
-
-      <div class="code-container" id="api-code-display">
-        <span class="code-comment"># YouTube Extraction API Endpoint</span><br>
-        <span class="code-keyword">curl</span> -X GET "<span class="code-string">https://downloder-gamma.vercel.app/api/download?platform=youtube&url=...</span>"
       </div>
     </div>
   </section>
@@ -1616,7 +1832,7 @@
           <a href="#" class="brand-logo">
             <img src="logo.png" alt="XDOWNDER Logo" class="brand-logo-img footer-logo-img">
           </a>
-          <p class="footer-brand-desc">Next-generation multi-threaded media extraction portal powered by ultra low-latency edge nodes.</p>
+          <p class="footer-brand-desc">Next-generation multi-threaded media extraction platform for YouTube, Spotify, TikTok, TeraBox, Apple Music, Instagram, Facebook, Snapchat, and Pinterest.</p>
         </div>
 
         <div>
@@ -1624,7 +1840,7 @@
           <ul class="footer-links">
             <li><a href="#downloaders">Downloaders</a></li>
             <li><a href="#features">Features</a></li>
-            <li><a href="#api">API Engine</a></li>
+            <li><a href="#faq">FAQ & Help</a></li>
           </ul>
         </div>
 
@@ -1632,26 +1848,25 @@
           <h4 class="footer-col-title">Company</h4>
           <ul class="footer-links">
             <li><a href="#about">About Us</a></li>
-            <li><a href="#blog">Blog</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-col-title">Legal</h4>
           <ul class="footer-links">
-            <li><a href="#terms">Terms of Service</a></li>
-            <li><a href="#privacy">Privacy Policy</a></li>
-            <li><a href="#dmca">DMCA Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html#dmca">DMCA Policy</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-col-title">Join Our Community</h4>
           <div class="social-icons-flex">
-            <a href="#" class="social-icon-btn" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .54-1.42.53-.47-.01-1.37-.26-2.04-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.89 8.01-3.46 3.81-1.6 4.6-1.88 5.12-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.16-.04.31z"/></svg></a>
-            <a href="#" class="social-icon-btn" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.936 9.936 0 0024 4.59z"/></svg></a>
-            <a href="#" class="social-icon-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="https://t.me/sudhirxd" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .54-1.42.53-.47-.01-1.37-.26-2.04-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.89 8.01-3.46 3.81-1.6 4.6-1.88 5.12-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.16-.04.31z"/></svg></a>
+            <a href="https://instagram.com/sudhirxd.in" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="mailto:admin@sudhirxd.in" class="social-icon-btn" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
           </div>
         </div>
       </div>
@@ -1690,22 +1905,28 @@
       });
 
       /* ==========================================================
-         🔑 BASE64 OBFUSCATED API ENDPOINTS (FROM api endpoints.txt)
+         🔑 BASE64 OBFUSCATED API ENDPOINTS (https://xdownderbackend.onrender.com)
          ========================================================== */
       const _apiEndpoints = {
-        youtube: "aHR0cHM6Ly9kb3dubG9kZXItZ2FtbWEudmVyY2VsLmFwcC9hcGkvZG93bmxvYWQ/cGxhdGZvcm09eW91dHViZSZ1cmw9",
-        spotify: "aHR0cHM6Ly9zcG90aWZ5LWRsLWVib24udmVyY2VsLmFwcC9hcGkvZG93bmxvYWQ/dXJsPQ==",
-        terabox: "aHR0cHM6Ly90ZXJhYm94LWRsLXBpbmsudmVyY2VsLmFwcC9hcGk/dXJsPQ==",
-        applemusic: "aHR0cHM6Ly9hcHBsZW11c2ljLWRsLnZlcmNlbC5hcHAvYXBpL2Rvd25sb2FkP3VybD0=",
-        instagram: "aHR0cHM6Ly9kb3dubG9kZXItY3lhbi52ZXJjZWwuYXBwL2luc3RhP3ZpZGVvPQ==",
-        facebook: "aHR0cHM6Ly9kb3dubG9kZXItY3lhbi52ZXJjZWwuYXBwL2ZiP3ZpZGVvPQ==",
-        snapchat: "aHR0cHM6Ly9kb3dubG9kZXItY3lhbi52ZXJjZWwuYXBwL3NuYXA/dmlkZW89",
-        pinterest: "aHR0cHM6Ly9kb3dubG9kZXItY3lhbi52ZXJjZWwuYXBwL3Bpbj92aWRlbz0="
+        youtube: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS95b3V0dWJlP3VybD0=",
+        spotify: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9zcG90aWZ5P3VybD0=",
+        terabox: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS90ZXJhYm94P3VybD0=",
+        applemusic: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9hcHBsZT91cmw9",
+        instagram: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9pbnN0YWdyYW0/dXJsPQ==",
+        facebook: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9mYWNlYm9vaz91cmw9",
+        snapchat: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9zbmFwY2hhdD91cmw9",
+        pinterest: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS9nZW5lcmFsP3VybD0=",
+        tiktok: "aHR0cHM6Ly94ZG93bmRlcmJhY2tlbmQub25yZW5kZXIuY29tL2FwaS90aWt0b2s/dXJsPQ=="
       };
+
+      const _defaultApiOrigin = "https://xdownderbackend.onrender.com";
+      const _activeApiOrigin = window.location.protocol.startsWith("http")
+        ? window.location.origin
+        : _defaultApiOrigin;
 
       function resolveEndpoint(key) {
         try {
-          return atob(_apiEndpoints[key]);
+          return atob(_apiEndpoints[key]).replace(_defaultApiOrigin, _activeApiOrigin);
         } catch (e) {
           return "";
         }
@@ -1713,8 +1934,7 @@
 
       function buildApiUrl(platformKey, userUrl) {
         const base = resolveEndpoint(platformKey);
-        // Don't encodeURIComponent — APIs expect raw URL appended
-        return base + userUrl;
+        return base + encodeURIComponent(userUrl);
       }
 
       /* ==========================================================
@@ -1776,6 +1996,13 @@
           desc: "Download high quality Pinterest videos, GIFs & images.",
           placeholder: "Paste Pinterest Pin URL (e.g. https://pin.it/...)",
           badge: `<svg width="34" height="34" viewBox="0 0 24 24" fill="#BD081C"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>`
+        },
+        tiktok: {
+          name: "TikTok",
+          title: "TikTok Downloader",
+          desc: "Extract watermark-free HD TikTok videos & original MP3 audio streams.",
+          placeholder: "Paste TikTok Link (e.g. https://www.tiktok.com/@user/video/...)",
+          badge: `<svg width="34" height="34" viewBox="0 0 24 24" fill="#000000"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68 6.34 6.34 0 0 0 9.35 22a6.33 6.33 0 0 0 6.32-6.32V8.4a8.27 8.27 0 0 0 4.84 1.54V6.5a4.85 4.85 0 0 1-.92-.01z"/></svg>`
         }
       };
 
@@ -1805,65 +2032,42 @@
          download options. User picks which one to grab.
          ============================================================ */
 
-      /* Trigger download only when user explicitly clicks a button */
-      async function userInitiatedDownload(downloadUrl, filename) {
+      /* Trigger download when user clicks */
+      function userInitiatedDownload(downloadUrl, filename) {
         if (!downloadUrl) return;
-        showToast("⬇️ Download started — check your browser downloads!");
-
-        try {
-          const res = await fetch(downloadUrl, { referrerpolicy: "no-referrer" });
-          if (res.ok) {
-            const blob = await res.blob();
-            const blobUrl = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.style.display = "none";
-            a.href = blobUrl;
-            a.download = filename || "media.mp4";
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(() => {
-              URL.revokeObjectURL(blobUrl);
-              if (document.body.contains(a)) document.body.removeChild(a);
-            }, 1000);
-            return;
-          }
-        } catch (err) {
-          // Fallback to direct window link trigger if CORS blob fetch is restricted
-        }
-
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = downloadUrl;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.referrerPolicy = "no-referrer";
-        a.download = filename || "xdownder_media.mp4";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          if (document.body.contains(a)) document.body.removeChild(a);
-        }, 500);
+        showToast("Download started — check your browser or IDM downloads!");
       }
 
-      /* Build a styled download option button (no auto-click) */
+      /* Build a styled direct download button (IDM & browser friendly) */
       function createDownloadButton(label, downloadUrl, filename, streamGroup) {
-        const button = document.createElement("button");
-        button.className = "opt-btn";
-        button.innerHTML = label;
-        button.onclick = (e) => {
-          e.preventDefault();
-          userInitiatedDownload(downloadUrl, filename);
-          // Visual feedback — mark as "downloaded"
-          button.classList.add("active");
-          button.innerHTML = "✅ " + label;
+        if (!downloadUrl || typeof downloadUrl !== "string") return;
+        if (!downloadUrl.startsWith("http")) return;
+
+        const row = document.createElement("div");
+        row.className = "dl-action-row";
+
+        // Direct anchor tag with href for native browser & IDM / 1DM / ADM capture
+        const link = document.createElement("a");
+        link.className = "opt-btn";
+        link.href = downloadUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.download = filename || "media.mp4";
+        link.innerHTML = label;
+
+        link.onclick = () => {
+          link.classList.add("active");
+          showToast("Download initiated! Check your downloads or IDM.");
         };
-        streamGroup.appendChild(button);
+
+        row.appendChild(link);
+        streamGroup.appendChild(row);
       }
 
       /* ============================================================
-         ⚡ MASTER API RESPONSE PARSER — ALL 8 PLATFORMS
-         Properly handles each platform's unique JSON schema.
-         Shows ALL options as buttons. NO auto-redirect.
+         ⚡ MASTER API RESPONSE PARSER & LINK CAPTURE ENGINE
+         Extracts direct streams from all backend schemas:
+         Instagram, TikTok, Spotify, YouTube, FB, TeraBox, Apple, etc.
          ============================================================ */
       window.triggerApiExtraction = async function () {
         const input = document.getElementById("media-url-input");
@@ -1879,248 +2083,268 @@
 
         // Loading state
         btn.disabled = true;
-        btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke-dasharray="40" stroke-dashoffset="10"></circle></svg> Download...`;
+        btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1s linear infinite;"><circle cx="12" cy="12" r="10" stroke-dasharray="40" stroke-dashoffset="10"></circle></svg> Extracting...`;
         resBox.style.display = "none";
         streamGroup.innerHTML = "";
 
         try {
-          const requestUrl = buildApiUrl(currentPlatformKey, urlValue);
+          // 1. Detect if the user pasted a direct API URL or a regular media link
+          let requestUrl = "";
+          let targetMediaUrl = urlValue;
 
-          const response = await fetch(requestUrl);
-          const rawText = await response.text();
+          if (urlValue.includes("/api/") || urlValue.includes("xdownderbackend.onrender.com")) {
+            requestUrl = urlValue;
+            try {
+              const parsedApiUrl = new URL(urlValue);
+              const extractedParam = parsedApiUrl.searchParams.get("url");
+              if (extractedParam) targetMediaUrl = extractedParam;
+            } catch (e) {}
+          } else {
+            // Auto-detect platform if URL mismatched
+            if ((urlValue.includes("youtube.com") || urlValue.includes("youtu.be")) && currentPlatformKey !== "youtube") {
+              currentPlatformKey = "youtube";
+            } else if (urlValue.includes("tiktok.com") && currentPlatformKey !== "tiktok") {
+              currentPlatformKey = "tiktok";
+            } else if (urlValue.includes("spotify.com") && currentPlatformKey !== "spotify") {
+              currentPlatformKey = "spotify";
+            } else if ((urlValue.includes("instagram.com") || urlValue.includes("instagr.am")) && currentPlatformKey !== "instagram") {
+              currentPlatformKey = "instagram";
+            } else if ((urlValue.includes("facebook.com") || urlValue.includes("fb.watch")) && currentPlatformKey !== "facebook") {
+              currentPlatformKey = "facebook";
+            } else if (urlValue.includes("music.apple.com") && currentPlatformKey !== "applemusic") {
+              currentPlatformKey = "applemusic";
+            } else if ((urlValue.includes("terabox") || urlValue.includes("1024tera")) && currentPlatformKey !== "terabox") {
+              currentPlatformKey = "terabox";
+            } else if (urlValue.includes("snapchat.com") && currentPlatformKey !== "snapchat") {
+              currentPlatformKey = "snapchat";
+            } else if ((urlValue.includes("pinterest.") || urlValue.includes("pin.it")) && currentPlatformKey !== "pinterest") {
+              currentPlatformKey = "pinterest";
+            }
 
-          if (!response.ok) {
-            console.error(`[${currentPlatformKey}] HTTP ${response.status}:`, rawText.slice(0, 300));
-            throw new Error(`API returned status ${response.status}. Raw: ${rawText.slice(0, 120) || "(empty response)"}`);
+            requestUrl = buildApiUrl(currentPlatformKey, targetMediaUrl);
+          }
+
+          let response;
+          let rawText = "";
+
+          try {
+            response = await fetch(requestUrl);
+            rawText = await response.text();
+            if (!response.ok) {
+              console.warn(`[${currentPlatformKey}] Primary returned HTTP ${response.status}`);
+            }
+          } catch (netErr) {
+            console.warn("Primary fetch error:", netErr);
+          }
+
+          // If primary failed or returned error HTTP status, fallback to universal /api/general
+          if (!response || !response.ok) {
+            try {
+              const fallbackUrl = `${_activeApiOrigin}/api/general?url=${encodeURIComponent(targetMediaUrl)}`;
+              console.log("Trying universal fallback:", fallbackUrl);
+              const fbResponse = await fetch(fallbackUrl);
+              const fbText = await fbResponse.text();
+              if (fbResponse.ok || !rawText) {
+                response = fbResponse;
+                rawText = fbText;
+              }
+            } catch (fbErr) {
+              console.warn("Fallback fetch error:", fbErr);
+            }
+          }
+
+          if (!rawText) {
+            throw new Error("Unable to reach media extraction backend. Please check connection and try again.");
           }
 
           let data;
           try {
             data = JSON.parse(rawText);
           } catch (parseErr) {
-            console.error(`[${currentPlatformKey}] Non-JSON response:`, rawText.slice(0, 300));
-            throw new Error(`Server didn't return valid JSON (likely proxy/backend issue). Raw: ${rawText.slice(0, 120) || "(empty response)"}`);
+            console.error("Non-JSON API response:", rawText.slice(0, 300));
+            throw new Error(`Server returned unexpected response: ${rawText.slice(0, 100)}`);
           }
 
-          /* ── Check for API-level errors before parsing ── */
-          if (data.error_code || data.error_msg) {
-            throw new Error(data.error_msg || "API error code: " + data.error_code);
-          }
-          if (data.success === false && data.message) {
-            throw new Error(data.message);
-          }
-          if (data.status === "error" && data.message) {
-            throw new Error(data.message);
-          }
+          const pConfig = platformConfigs[currentPlatformKey] || { name: "Media" };
+          const pName = pConfig.name;
+          let filePrefix = pName.toLowerCase().replace(/\s/g, "_");
 
           // Reset button
           btn.disabled = false;
           btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download Now`;
 
-          const pName = platformConfigs[currentPlatformKey].name;
-          let title = "";
-          let author = "";
-          let thumbUrl = "";
+          // Extract Metadata (Title, Author, Thumbnail, Duration)
+          const rootData = data.data || data.result || data;
+          let title = rootData.title || data.title || rootData.name || data.name || rootData.caption || data.caption || rootData.desc || data.description || `${pName} Media`;
+          let author = rootData.uploader || data.uploader || rootData.artist || data.artist || rootData.author?.nickname || rootData.author?.name || (typeof rootData.author === "string" ? rootData.author : "") || pName;
+          let thumbUrl = rootData.thumbnail_url || data.thumbnail_url || rootData.thumbnail || data.thumbnail || rootData.cover || rootData.origin_cover || rootData.photo || rootData.image || data.thumbnails?.large || data.thumbnails?.medium || "";
           let metaInfo = "";
-          let filePrefix = pName.toLowerCase().replace(/\s/g, "_");
 
-          /* ═══════════════════════════════════════════════════════
-             YOUTUBE — data.data.links[] array with multiple resolutions
-             ═══════════════════════════════════════════════════════ */
+          if (data.duration_seconds || rootData.duration_seconds) {
+            metaInfo = `Duration: ${data.duration_seconds || rootData.duration_seconds}s`;
+          } else if (data.duration || rootData.duration) {
+            metaInfo = `Duration: ${data.duration || rootData.duration}`;
+          } else if (data.total_tracks || rootData.total_tracks) {
+            metaInfo = `Tracks: ${data.total_tracks || rootData.total_tracks}`;
+          }
+
+          const seenUrls = new Set();
+          function addOptionButton(label, dlUrl, filename) {
+            if (!dlUrl || typeof dlUrl !== "string") return;
+            if (!dlUrl.startsWith("http")) return;
+            if (seenUrls.has(dlUrl)) return;
+            seenUrls.add(dlUrl);
+
+            const safeName = (filename || `${filePrefix}_download`).replace(/[^a-zA-Z0-9._-]/g, "_");
+            createDownloadButton(label, dlUrl, safeName, streamGroup);
+          }
+
+          const isMultiOptionPlatform = currentPlatformKey === "youtube" || currentPlatformKey === "terabox";
+
           if (currentPlatformKey === "youtube") {
-            const yt = data.data || data;
-            title = yt.title || data.title || "YouTube Video";
-            author = yt.uploader || data.uploader || data.developer || "YouTube";
-            thumbUrl = yt.thumbnail || data.thumbnail || "";
-            metaInfo = yt.duration ? `Duration: ${yt.duration}` : "";
-
-            // Parse the links array (audio + video at multiple resolutions)
-            if (yt.links && Array.isArray(yt.links)) {
-              yt.links.forEach(link => {
-                let dlUrl = link.download_url;
-                // Googlevideo links are IP-bound to the Vercel server IP and return 403 Forbidden for clients.
-                // Replace googlevideo links with working client-unrestricted yqapi stream links.
-                if (dlUrl && (dlUrl.includes("googlevideo.com") || dlUrl.includes("googlevideo"))) {
-                  const itagMap = { "360p": "18", "480p": "135", "720p": "136", "1080p": "399" };
-                  const qTag = itagMap[link.resolution] || "18";
-                  dlUrl = `https://yqapi.com/api/v1/download?ms=youtube&s=4ad25ef53a539a858d1fea053d67bafe&q=${qTag}&l=${encodeURIComponent(urlValue)}&f=mp4`;
-                }
-
-                if (link.type === "audio") {
-                  createDownloadButton(
-                    `🎵 MP3 Audio`,
-                    dlUrl,
-                    `${filePrefix}_audio.mp3`,
-                    streamGroup
-                  );
-                } else if (link.type === "video") {
-                  createDownloadButton(
-                    `🎬 Video ${link.resolution || ""}`,
-                    dlUrl,
-                    `${filePrefix}_${link.resolution || "video"}.mp4`,
-                    streamGroup
-                  );
+            const vidFormats = data.video_formats || rootData.video_formats || data.formats || rootData.formats || [];
+            if (Array.isArray(vidFormats)) {
+              vidFormats.forEach(f => {
+                if (f && f.url) {
+                  const q = f.quality || f.resolution || f.format_note || "HD";
+                  const sz = f.filesize ? ` (${f.filesize})` : "";
+                  addOptionButton(`Download Video ${q}${sz}`, f.url, `${filePrefix}_${q}.mp4`);
                 }
               });
             }
 
-            // Fallback: top-level video URL
+            const audFormats = data.audio_formats || rootData.audio_formats || [];
+            if (Array.isArray(audFormats)) {
+              audFormats.forEach((f, idx) => {
+                if (f && f.url) {
+                  const ext = f.ext || "mp3";
+                  const sz = f.filesize ? ` (${f.filesize})` : "";
+                  addOptionButton(`Download Audio ${ext.toUpperCase()}${sz}`, f.url, `${filePrefix}_audio_${idx + 1}.${ext}`);
+                }
+              });
+            }
+
+            const ytLinks = rootData.links || data.links;
+            if (streamGroup.children.length === 0 && Array.isArray(ytLinks)) {
+              ytLinks.forEach(link => {
+                let dl = link.download_url || link.url;
+                if (dl) {
+                  if (link.type === "audio") {
+                    addOptionButton(`MP3 Audio (${link.quality || "High"})`, dl, `${filePrefix}_audio.mp3`);
+                  } else {
+                    addOptionButton(`Video (${link.resolution || link.quality || "HD"})`, dl, `${filePrefix}_${link.resolution || "video"}.mp4`);
+                  }
+                }
+              });
+            }
+          } else if (currentPlatformKey === "terabox") {
+            const teraFile = data.file || rootData.file;
+            const teraDl = data.download?.direct_url || rootData.download?.direct_url || data.direct_url || rootData.direct_url || (teraFile && teraFile.url);
+            const teraFastDl = data.download?.fast_download_url || rootData.download?.fast_download_url;
+            if (teraDl) {
+              const fileName = (teraFile && teraFile.name) || "file";
+              const sz = (teraFile && teraFile.size?.text) ? ` (${teraFile.size.text})` : "";
+              addOptionButton(`Download ${fileName}${sz}`, teraDl, fileName);
+            }
+            if (teraFastDl) {
+              const fileName = (teraFile && teraFile.name) || "file";
+              addOptionButton(`Fast Download ${fileName}`, teraFastDl, fileName);
+            }
+          } else {
+            // Single-button mode for all other platforms (Instagram, Spotify, Apple, TikTok, FB, Snapchat, etc.)
+            const trackList = data.tracks || rootData.tracks || [];
+            if (Array.isArray(trackList) && trackList.length > 0) {
+              const validTracks = trackList.filter(t => t && (t.download_url || t.url));
+              if (validTracks.length > 0) {
+                const first = validTracks[0];
+                if (!title || title === `${pName} Media`) title = first.title || first.name || title;
+                if (!author || author === pName) author = first.artist || author;
+                if (!thumbUrl && first.thumbnail_url) thumbUrl = first.thumbnail_url;
+                if (validTracks.length === 1) {
+                  addOptionButton("Download Now", first.download_url || first.url, `${filePrefix}_audio.mp3`);
+                } else {
+                  validTracks.forEach((track, idx) => {
+                    const dl = track.download_url || track.url;
+                    const trackName = track.title || track.name || `Track #${idx + 1}`;
+                    addOptionButton(`Download: ${trackName}`, dl, `${filePrefix}_${trackName}.mp3`);
+                  });
+                }
+              }
+            }
+
             if (streamGroup.children.length === 0) {
-              const directVid = `https://yqapi.com/api/v1/download?ms=youtube&s=4ad25ef53a539a858d1fea053d67bafe&q=18&l=${encodeURIComponent(urlValue)}&f=mp4`;
-              createDownloadButton("🎬 Download Video (360p)", directVid, `${filePrefix}_360p.mp4`, streamGroup);
-            }
-          }
-
-          /* ═══════════════════════════════════════════════════════
-             SPOTIFY — tracks[] array with download_url per track
-             ═══════════════════════════════════════════════════════ */
-          else if (currentPlatformKey === "spotify") {
-            const tracks = data.tracks || [];
-            title = tracks[0]?.name || tracks[0]?.title || "Spotify Track";
-            author = tracks[0]?.artist || "Unknown Artist";
-            thumbUrl = tracks[0]?.thumb_url || "";
-            metaInfo = data.total_tracks ? `Total tracks: ${data.total_tracks}` : "";
-
-            tracks.forEach((track, idx) => {
-              if (track.download_url) {
-                const trackLabel = track.title || track.name || `Track #${idx + 1}`;
-                createDownloadButton(
-                  `🎵 ${trackLabel} — ${track.artist || ""}`,
-                  track.download_url,
-                  `${filePrefix}_${trackLabel.replace(/[^a-zA-Z0-9]/g, "_")}.mp3`,
-                  streamGroup
-                );
+              const mediaArray = data.media || rootData.media || data.medias || rootData.medias;
+              if (Array.isArray(mediaArray) && mediaArray.length > 1) {
+                mediaArray.forEach((item, idx) => {
+                  if (item && item.url) {
+                    const ext = item.format || (item.type === "image" ? "jpg" : "mp4");
+                    addOptionButton(`Download Now #${idx + 1}`, item.url, `${filePrefix}_item_${idx + 1}.${ext}`);
+                  }
+                });
               }
-            });
-          }
-
-          /* ═══════════════════════════════════════════════════════
-             TERABOX — download.direct_url with file metadata
-             ═══════════════════════════════════════════════════════ */
-          else if (currentPlatformKey === "terabox") {
-            const file = data.file || {};
-            title = file.name || data.share?.title || "TeraBox File";
-            author = "TeraBox Cloud";
-            thumbUrl = data.thumbnails?.large || data.thumbnails?.medium || "";
-            const sizeText = file.size?.text || "";
-            const resText = file.resolution ? `${file.resolution.width}×${file.resolution.height}` : "";
-            metaInfo = [sizeText, resText, file.type].filter(Boolean).join(" • ");
-
-            const dlUrl = data.download?.direct_url;
-            if (dlUrl) {
-              createDownloadButton(
-                `☁️ Download ${file.name || "File"} (${sizeText || "Direct"})`,
-                dlUrl,
-                file.name || `${filePrefix}_file`,
-                streamGroup
-              );
             }
-          }
 
-          /* ═══════════════════════════════════════════════════════
-             APPLE MUSIC — tracks[] array (same schema as Spotify)
-             ═══════════════════════════════════════════════════════ */
-          else if (currentPlatformKey === "applemusic") {
-            const tracks = data.tracks || [];
-            title = tracks[0]?.name || tracks[0]?.title || "Apple Music Track";
-            author = tracks[0]?.artist || "Unknown Artist";
-            thumbUrl = tracks[0]?.thumb_url || "";
-            metaInfo = data.total_tracks ? `Total tracks: ${data.total_tracks}` : "";
+            if (streamGroup.children.length === 0) {
+              const vidFormats = data.video_formats || rootData.video_formats || data.formats || rootData.formats || [];
+              const mediaArray = data.media || rootData.media || data.medias || rootData.medias || [];
+              const fbVid = data.video || rootData.video;
+              const itemsList = Array.isArray(data) ? data : (Array.isArray(rootData) ? rootData : [rootData]);
+              const firstItem = itemsList.find(it => it && typeof it === "object" && (it["Download Link"] || it.download_url || it.url || it.video_url));
 
-            tracks.forEach((track, idx) => {
-              if (track.download_url) {
-                const trackLabel = track.title || track.name || `Track #${idx + 1}`;
-                createDownloadButton(
-                  `🎵 ${trackLabel} — ${track.artist || ""}`,
-                  track.download_url,
-                  `${filePrefix}_${trackLabel.replace(/[^a-zA-Z0-9]/g, "_")}.mp3`,
-                  streamGroup
-                );
+              const singleUrl =
+                data.directUrl || rootData.directUrl ||
+                data.downloadUrl || rootData.downloadUrl ||
+                data.primary_stream_url || rootData.primary_stream_url ||
+                data.direct_url || rootData.direct_url ||
+                data.download_url || rootData.download_url ||
+                (Array.isArray(vidFormats) && vidFormats[0] && vidFormats[0].url) ||
+                (Array.isArray(mediaArray) && mediaArray[0] && mediaArray[0].url) ||
+                (fbVid && typeof fbVid === "object" && (fbVid.hd && String(fbVid.hd).startsWith("http") ? fbVid.hd : (fbVid.sd && String(fbVid.sd).startsWith("http") ? fbVid.sd : null))) ||
+                (firstItem && (firstItem["Download Link"] || firstItem.download_url || firstItem.url || firstItem.video_url)) ||
+                (typeof data.video === "string" ? data.video : null) ||
+                data.play || data.hdplay || data.nowm || data.url || rootData.url ||
+                data.photo || data.image || rootData.photo || rootData.image;
+
+              if (singleUrl && typeof singleUrl === "string" && singleUrl.startsWith("http")) {
+                const isImg = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(singleUrl);
+                addOptionButton("Download Now", singleUrl, `${filePrefix}_media.${isImg ? "jpg" : "mp4"}`);
               }
-            });
+            }
           }
 
           /* ═══════════════════════════════════════════════════════
-             INSTAGRAM — "Download Link" + "Quality" + "Title"
+             10. UNIVERSAL DEEP RECURSIVE LINK CAPTURE (NO LINK MISSED)
              ═══════════════════════════════════════════════════════ */
-          else if (currentPlatformKey === "instagram") {
-            const itemsList = Array.isArray(data) ? data : [data];
-            title = itemsList[0]?.Title || itemsList[0]?.title || "Instagram Reel";
-            author = "Instagram";
-            thumbUrl = itemsList[0]?.thumbnail || "";
-            metaInfo = itemsList.length > 1 ? `${itemsList.length} Media Items` : `Quality: ${itemsList[0]?.Quality || "HD"}`;
-
-            itemsList.forEach((item, idx) => {
-              const dlLink = item["Download Link"] || item.download_url || item.url;
-              const q = item.Quality || "HD";
-              if (dlLink) {
-                const label = itemsList.length > 1 ? `📷 Media #${idx + 1} (${q})` : `📷 Download Reel (${q})`;
-                createDownloadButton(
-                  label,
-                  dlLink,
-                  `${filePrefix}_reel_${idx + 1}.mp4`,
-                  streamGroup
-                );
+          if (streamGroup.children.length === 0) {
+            let capturedOne = false;
+            function deepExtractLinks(obj, depth = 0) {
+              if (!obj || depth > 5 || (!isMultiOptionPlatform && capturedOne)) return;
+              if (typeof obj === "string") {
+                if (obj.startsWith("http") && !obj.includes("favicon") && !obj.includes("logo") && !obj.includes("avatar") && !obj.includes("xdownderbackend.onrender.com") && !obj.includes("fonts.gstatic") && !obj.includes("schema.org")) {
+                  if (obj.includes(".mp4") || obj.includes(".mp3") || obj.includes(".m4a") || obj.includes(".webm") || obj.includes(".mov") || obj.includes("video") || obj.includes("audio") || obj.includes("stream") || obj.includes("download") || obj.includes("token=") || obj.includes("cdn") || obj.includes("sig=") || obj.includes("fbcdn") || obj.includes("spotidown") || obj.includes("aplmate")) {
+                    const ext = obj.includes(".mp3") ? "mp3" : "mp4";
+                    addOptionButton("Download Now", obj, `${filePrefix}_stream.${ext}`);
+                    capturedOne = true;
+                  }
+                }
+              } else if (Array.isArray(obj)) {
+                obj.forEach(elem => deepExtractLinks(elem, depth + 1));
+              } else if (typeof obj === "object") {
+                for (let k of Object.keys(obj)) {
+                  deepExtractLinks(obj[k], depth + 1);
+                }
               }
-            });
-          }
-
-          /* ═══════════════════════════════════════════════════════
-             FACEBOOK — video.hd + video.sd (two quality options)
-             ═══════════════════════════════════════════════════════ */
-          else if (currentPlatformKey === "facebook") {
-            const vid = data.video || {};
-            title = vid.title || "Facebook Video";
-            author = vid.author || "Facebook";
-            thumbUrl = vid.thumbnail || "";
-            metaInfo = vid.duration ? `Duration: ${vid.duration}` : "";
-
-            if (vid.hd && vid.hd !== "Not available" && vid.hd.startsWith("http")) {
-              createDownloadButton("📘 HD Quality (720p)", vid.hd, `${filePrefix}_hd.mp4`, streamGroup);
             }
-            if (vid.sd && vid.sd !== "Not available" && vid.sd.startsWith("http")) {
-              createDownloadButton("📘 SD Quality (360p)", vid.sd, `${filePrefix}_sd.mp4`, streamGroup);
-            }
-          }
-
-          /* ═══════════════════════════════════════════════════════
-             SNAPCHAT — direct video string URL
-             ═══════════════════════════════════════════════════════ */
-          else if (currentPlatformKey === "snapchat") {
-            title = "Snapchat Spotlight";
-            author = "Snapchat";
-            thumbUrl = data.image || "";
-            metaInfo = data.status === "success" ? "Status: Success" : "";
-
-            if (data.video && typeof data.video === "string") {
-              createDownloadButton("👻 Download Spotlight Video", data.video, `${filePrefix}_spotlight.mp4`, streamGroup);
-            }
-          }
-
-          /* ═══════════════════════════════════════════════════════
-             PINTEREST — video/image URL strings
-             ═══════════════════════════════════════════════════════ */
-          else if (currentPlatformKey === "pinterest") {
-            title = "Pinterest Media";
-            author = "Pinterest";
-            const photoUrl = data.photo || data.image;
-            thumbUrl = (typeof photoUrl === "string" && photoUrl.startsWith("http")) ? photoUrl : "";
-            metaInfo = data.status === "success" ? "Status: Success" : (data.message || "");
-
-            if (data.video && typeof data.video === "string" && data.video.startsWith("http")) {
-              createDownloadButton("📌 Download Video", data.video, `${filePrefix}_video.mp4`, streamGroup);
-            }
-            if (photoUrl && typeof photoUrl === "string" && photoUrl.startsWith("http")) {
-              createDownloadButton("🖼️ Download Image", photoUrl, `${filePrefix}_image.jpg`, streamGroup);
-            }
+            deepExtractLinks(data);
           }
 
           /* ═══════════════════════════════════════════════════════
              SET THE RESULT UI — thumbnail, title, metadata
              ═══════════════════════════════════════════════════════ */
-          // Truncate long titles (Instagram captions can be HUGE)
           resTitle.textContent = title.length > 100 ? title.substring(0, 97) + "..." : title;
-          resMeta.textContent = `${author}${metaInfo ? " • " + metaInfo : ""} • Tap a button below to download`;
+          const cleanAuthor = (author && author !== pName) ? author : "";
+          const metaParts = [cleanAuthor, metaInfo, "Tap below to download"].filter(Boolean);
+          resMeta.textContent = metaParts.join(" • ");
 
           if (thumbUrl && thumbUrl.startsWith("http")) {
             resThumb.innerHTML = `<img src="${thumbUrl}" alt="Cover" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">`;
@@ -2128,12 +2352,12 @@
             resThumb.innerHTML = `MEDIA READY`;
           }
 
-          // If no buttons were created (API returned error/empty)
+          // Check if download buttons were populated
           if (streamGroup.children.length === 0) {
-            const errMsg = data.message || data.error || "No download links found in API response.";
-            streamGroup.innerHTML = `<div style="padding: 12px; color: var(--text-muted); font-size: 0.9rem;">⚠️ ${errMsg}</div>`;
+            const errMsg = data.message || data.error || (data.status === "error" ? "The media link could not be downloaded. Please verify the URL or try another link." : "No downloadable media stream links could be captured from this API response.");
+            streamGroup.innerHTML = `<div style="padding: 12px; color: var(--primary); font-size: 0.92rem; font-weight:600;">${errMsg}</div>`;
           } else {
-            showToast(`✅ Found ${streamGroup.children.length} download option${streamGroup.children.length > 1 ? "s" : ""} — tap to download!`);
+            showToast(`Captured ${streamGroup.children.length} download option${streamGroup.children.length > 1 ? "s" : ""}! Tap below to download.`);
           }
 
           resBox.style.display = "block";
@@ -2143,11 +2367,11 @@
           btn.disabled = false;
           btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download Now`;
           
-          const pName = platformConfigs[currentPlatformKey].name;
-          resTitle.textContent = `❌ ${pName} Extraction Failed`;
+          const pName = (platformConfigs[currentPlatformKey] || {}).name || "Media";
+          resTitle.textContent = `${pName} Extraction Failed`;
           resMeta.textContent = err.message || "Something went wrong. Check the URL and try again.";
           resThumb.innerHTML = `ERROR`;
-          streamGroup.innerHTML = `<div style="padding: 12px; color: var(--primary); font-size: 0.9rem;">🔁 Please verify your URL and try again. Make sure it's a valid ${pName} link.<br><span style="opacity:0.7; font-size:0.8rem;">Debug: ${(err.message || "").replace(/</g, "&lt;")}</span></div>`;
+          streamGroup.innerHTML = `<div style="padding: 12px; color: var(--primary); font-size: 0.9rem;">Please verify your URL and try again.<br><span style="opacity:0.8; font-size:0.82rem;">${(err.message || "").replace(/</g, "&lt;")}</span></div>`;
           resBox.style.display = "block";
           resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
@@ -2164,11 +2388,6 @@
 
         window.toggleMobileMenu = function () {
           mobileDrawer.classList.remove("open");
-        };
-
-        window.switchApiTab = function (lang, btn) {
-          document.querySelectorAll(".api-tab-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
         };
 
         window.toggleFaq = function (btn) {
@@ -2200,6 +2419,29 @@
             toast.classList.remove("visible");
           }, 3200);
         };
+
+        // Add your Windows & Browser Extension download links here later:
+        const APP_DOWNLOAD_LINKS = {
+          windows: "",   // e.g. "https://github.com/Sudhirxd/XDOWNDER/releases/latest/download/XDOWNDER-Setup.exe"
+          extension: ""  // e.g. "https://chromewebstore.google.com/detail/..."
+        };
+
+        function bindAppDownloadLink(btnId, url, label) {
+          const el = document.getElementById(btnId);
+          if (!el) return;
+          if (url && url.trim()) {
+            el.href = url.trim();
+            el.target = "_blank";
+            el.rel = "noopener noreferrer";
+          } else {
+            el.addEventListener("click", (e) => {
+              e.preventDefault();
+              showToast(`${label} download link will be added soon.`);
+            });
+          }
+        }
+        bindAppDownloadLink("dl-windows-btn", APP_DOWNLOAD_LINKS.windows, "Windows");
+        bindAppDownloadLink("dl-extension-btn", APP_DOWNLOAD_LINKS.extension, "Extension");
       });
 
     })();
